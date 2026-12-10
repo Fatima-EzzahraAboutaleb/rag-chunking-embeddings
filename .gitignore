@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+venv/
+.venv/
+.env
+
+# Fichiers générés (reproductibles avec les scripts)
+cache/
+data/corpus_clean.jsonl
+*.npy
+*.faiss
+*.index
+
+# Éditeurs / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

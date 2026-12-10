@@ -1,0 +1,41 @@
+# TP-Projet RAG : influence du chunking et des embeddings sur le Retrieval
+
+Master ISI (S3), FSSM, Université Cadi Ayyad, 2026–2027.
+
+**Problématique** : comment le choix de la technique de *chunking* et du modèle d'*embedding*
+influence-t-il la pertinence des passages récupérés dans un système RAG ?
+
+## Domaine du corpus : santé numérique
+17 articles de Wikipédia (FR), au format TXT, dans `data/corpus/`.
+Licence CC BY-SA 4.0. Les URL et révisions sont listées dans [`data/sources.csv`](data/sources.csv).
+
+## Pipeline
+1. Corpus : chargement et nettoyage (`src/loader.py`)
+2. Chunking : 4 stratégies (caractères, mots, phrases, paragraphes)
+3. Embedding : 3 modèles (MiniLM, Multilingual-E5, BGE-M3)
+4. Indexation FAISS (`IndexFlatIP`, vecteurs normalisés)
+5. Recherche Top-K, puis évaluation (Precision@5, Recall@5, MRR)
+6. Génération de réponses avec un LLM (Top-3)
+
+## Installation
+```bash
+conda create -n rag python=3.11 -y
+conda activate rag
+pip install torch --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+python src/check_env.py
+```
+
+## Utilisation
+```bash
+python src/download_corpus.py   # télécharge le corpus (déjà inclus dans le dépôt)
+python src/loader.py            # nettoie, inspecte, écrit data/corpus_clean.jsonl
+```
+
+## Structure
+```
+data/corpus/       documents sources (TXT)
+data/sources.csv   provenance du corpus
+src/               code du pipeline
+results/           tableaux, graphiques, captures d'écran
+```

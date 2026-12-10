@@ -1,0 +1,12 @@
+# Installer PyTorch séparément (version CUDA), voir README / étape 0
+pypdf>=4.0
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+nltk>=3.8
+numpy
+pandas
+matplotlib
+seaborn
+tqdm
+jupyter
+ipykernel

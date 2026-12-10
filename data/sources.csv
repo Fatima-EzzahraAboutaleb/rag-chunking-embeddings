@@ -1,0 +1,18 @@
+﻿fichier,titre,url,revision_id,revision_date,caracteres,mots,date_telechargement
+01_e_sante.txt,E-santé,https://fr.wikipedia.org/wiki/E-sant%C3%A9,242075708,2026-12-08T15:50:58Z,9876,1445,2026-12-10
+02_telemedecine.txt,Télémédecine,https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9m%C3%A9decine,239945082,2026-09-30T15:14:20Z,23251,3411,2026-12-10
+03_dossier_medical_partage.txt,Dossier médical partagé,https://fr.wikipedia.org/wiki/Dossier_m%C3%A9dical_partag%C3%A9,239872523,2026-09-27T23:16:24Z,13310,2142,2026-12-10
+04_mon_espace_sante.txt,Mon espace santé,https://fr.wikipedia.org/wiki/Mon_espace_sant%C3%A9,238486273,2026-08-09T12:36:07Z,7395,1222,2026-12-10
+05_dossier_patient_informatise.txt,Dossier patient informatisé,https://fr.wikipedia.org/wiki/Dossier_patient_informatis%C3%A9,240579455,2026-10-21T15:04:27Z,5532,823,2026-12-10
+06_donnees_de_sante.txt,Données de santé,https://fr.wikipedia.org/wiki/Donn%C3%A9es_de_sant%C3%A9,242076890,2026-12-08T16:24:59Z,26747,4111,2026-12-10
+07_health_data_hub.txt,Health Data Hub,https://fr.wikipedia.org/wiki/Health_Data_Hub,241733142,2026-11-27T18:53:34Z,8616,1374,2026-12-10
+08_certification_des_hebergeurs_de_donnees_de_sante.txt,Certification des hébergeurs de données de santé,https://fr.wikipedia.org/wiki/Certification_des_h%C3%A9bergeurs_de_donn%C3%A9es_de_sant%C3%A9,241023639,2026-11-04T20:35:05Z,2259,358,2026-12-10
+09_carte_vitale.txt,Carte Vitale,https://fr.wikipedia.org/wiki/Carte_Vitale,240489408,2026-10-18T14:58:37Z,45491,7270,2026-12-10
+10_intelligence_artificielle_dans_la_sante.txt,Intelligence artificielle dans la santé,https://fr.wikipedia.org/wiki/Intelligence_artificielle_dans_la_sant%C3%A9,241621012,2026-11-23T23:30:25Z,52581,7823,2026-12-10
+11_mhealth.txt,MHealth,https://fr.wikipedia.org/wiki/MHealth,240102154,2026-10-05T15:28:53Z,2350,346,2026-12-10
+12_quantified_self.txt,Quantified self,https://fr.wikipedia.org/wiki/Quantified_self,240698681,2026-10-25T11:21:08Z,7800,1184,2026-12-10
+13_robot_medical.txt,Robot médical,https://fr.wikipedia.org/wiki/Robot_m%C3%A9dical,242024200,2026-12-07T00:24:03Z,8914,1345,2026-12-10
+14_imagerie_medicale.txt,Imagerie médicale,https://fr.wikipedia.org/wiki/Imagerie_m%C3%A9dicale,241320008,2026-11-13T21:58:23Z,16462,2394,2026-12-10
+15_medecine_personnalisee.txt,Médecine personnalisée,https://fr.wikipedia.org/wiki/M%C3%A9decine_personnalis%C3%A9e,241834774,2026-12-01T08:35:29Z,16441,2467,2026-12-10
+16_fast_healthcare_interoperability_resources.txt,Fast Healthcare Interoperability Resources,https://fr.wikipedia.org/wiki/Fast_Healthcare_Interoperability_Resources,240261047,2026-10-11T01:51:45Z,8718,1289,2026-12-10
+17_health_level_7.txt,Health Level 7,https://fr.wikipedia.org/wiki/Health_Level_7,219902643,2024-10-31T10:32:30Z,2090,324,2026-12-10
