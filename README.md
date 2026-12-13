@@ -17,7 +17,7 @@ Licence CC BY-SA 4.0. Les URL et révisions sont listées dans [`data/sources.cs
 5. Protocole : 20 questions de référence (`data/questions.json`), voir [`results/protocole.md`](results/protocole.md)
 6. Évaluation (Precision@5, Recall@5, MRR, temps) : `src/evaluation.py`, analyse dans [`results/analyse_evaluation.md`](results/analyse_evaluation.md)
 7. Analyse : tableaux 9.1 / 9.2 et figures (`src/analysis.py`), interprétation dans [`results/analyse_resultats.md`](results/analyse_resultats.md)
-8. Génération de réponses avec un LLM (Top-3)
+8. Génération de réponses avec un LLM local (Ollama, `qwen2.5:3b`, Top-3) : `src/generation.py`, analyse dans [`results/analyse_generation.md`](results/analyse_generation.md)
 
 ## Installation
 ```bash
@@ -39,6 +39,12 @@ python src/indexing.py          # 12 index FAISS (E01-E12) + démonstration Top-
 python src/indexing.py -q "Qu'est-ce que FHIR ?" -c P2 -m BGE-M3   # recherche libre
 python src/evaluation.py        # Precision@5, Recall@5, MRR, temps : 15 configurations x 3 modèles
 python src/analysis.py          # tableaux 9.1 / 9.2, figures, tableaux Markdown générés
+
+# Exercice 8 : installer Ollama (https://ollama.com), puis
+ollama pull qwen2.5:3b
+python src/generation.py        # 20 questions x 3 modes (RAG E11, RAG E10, sans contexte)
+python src/generation.py -q "Qu'est-ce que FHIR ?"   # question libre (RAG E11)
+python src/generation.py --scores-only               # recalcule la synthèse sans régénérer
 ```
 
 ## Structure

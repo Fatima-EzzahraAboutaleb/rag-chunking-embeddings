@@ -1,0 +1,406 @@
+{
+ "llm": "qwen2.5:3b",
+ "criteres": {
+  "correct": "1 = répond à la question comme la réponse attendue ; 0.5 = partiellement (élément clé manquant ou vague) ; 0 = faux, hors sujet ou refus",
+  "fidele": "1 = toutes les affirmations s'appuient sur les 3 chunks fournis ; 0 = au moins une affirmation absente ou déformée (non applicable sans contexte)",
+  "hallucination": "1 = contient au moins une information fausse ou inventée ; 0 sinon",
+  "concis": "1 = répond directement, sans digression ni remplissage ; 0 sinon"
+ },
+ "methode": "Jugement manuel, par lecture de chaque réponse et vérification dans le texte des chunks (results/generation_exemples.md).",
+ "jugements": {
+  "rag_E11": {
+   "Q01": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q02": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q03": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q04": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q05": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q06": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q07": {
+    "correct": 0,
+    "fidele": 0,
+    "hallucination": 1,
+    "concis": 0,
+    "note": "Aucun chunk ne décrit la procédure : au lieu de refuser, le modèle assemble des faits voisins et les déforme (« se déroule en trois ans », agrément ASIP confondu avec la certification)."
+   },
+   "Q08": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q09": {
+    "correct": 0.5,
+    "fidele": 0,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Création automatique et délai de six semaines corrects, mais contresens : c'est le courrier qui annonce la création, l'usager n'envoie pas de courrier pour s'opposer."
+   },
+   "Q10": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q11": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q12": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q13": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q14": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q15": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q16": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q17": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q18": {
+    "correct": 0.5,
+    "fidele": 0,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Conflit CLOUD Act / RGPD correct, mais raisonnement circulaire, FISA et risque de transfert absents ; « dépendance aux services américains » n'est pas dans le contexte."
+   },
+   "Q19": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q20": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   }
+  },
+  "rag_E10": {
+   "Q01": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q02": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q03": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q04": {
+    "correct": 0.5,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 0,
+    "note": "Aucun chunk de définition : réponse reconstituée à partir de l'architecture et de l'écosystème (Apple, hôpitaux), digressive."
+   },
+   "Q05": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q06": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q07": {
+    "correct": 0,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Contexte sans la procédure : le modèle répond sur la durée du certificat, fidèle mais hors sujet."
+   },
+   "Q08": {
+    "correct": 0,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Refus correct : aucun des 3 chunks ne contient la réponse."
+   },
+   "Q09": {
+    "correct": 0.5,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Opposition et suppression mentionnées, mais création automatique et délai de six semaines absents."
+   },
+   "Q10": {
+    "correct": 0.5,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Reprend la définition ancienne (surveiller une fonction vitale à domicile) au lieu de l'interprétation à distance par un médecin."
+   },
+   "Q11": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q12": {
+    "correct": 0,
+    "fidele": 0,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Le chunk de l'historique américain manque : le modèle invente un lancement « aux débuts des années 2000 » et cite des faits français (Automesure, QSParis)."
+   },
+   "Q13": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q14": {
+    "correct": 0,
+    "fidele": 0,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Le contexte dit que le Da Vinci est « l'un des plus grands avancements » des années 1990 ; le modèle en fait le premier robot chirurgical."
+   },
+   "Q15": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q16": {
+    "correct": 0.5,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Filiation DMP -> MES correcte (dates 2006 et 2019 issues du contexte), sans l'intégration ni la reprise des données."
+   },
+   "Q17": {
+    "correct": 0.5,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "« FHIR est mis en place sur HL7 » : vrai mais très vague."
+   },
+   "Q18": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q19": {
+    "correct": 0.5,
+    "fidele": 0,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Cartes correctes, mais rôle de la carte Vitale faux : « utilisée pour l'accès aux DMP » au lieu de justifier les droits à la couverture."
+   },
+   "Q20": {
+    "correct": 1,
+    "fidele": 1,
+    "hallucination": 0,
+    "concis": 1
+   }
+  },
+  "sans_contexte": {
+   "Q01": {
+    "correct": 1,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q02": {
+    "correct": 0.5,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Réduit la mHealth aux applications."
+   },
+   "Q03": {
+    "correct": 1,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q04": {
+    "correct": 1,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q05": {
+    "correct": 0.5,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "« Aider à la prise de décision » : définition erronée."
+   },
+   "Q06": {
+    "correct": 0.5,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Principe général juste, mais ce sont les protons (noyaux d'hydrogène), pas « les protéines », qui réagissent."
+   },
+   "Q07": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Générique : ni organisme accrédité, ni double audit."
+   },
+   "Q08": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Générique (chiffrement, identifiants), sans INS ni OTP."
+   },
+   "Q09": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Invente une création via « Santé Publique France »."
+   },
+   "Q10": {
+    "correct": 0.5,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q11": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Ne connaît pas Atos, reste vague."
+   },
+   "Q12": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "Date et auteurs faux (« début des années 2000, chercheurs »)."
+   },
+   "Q13": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "« 5 ans » et « HDS (Histoire de Santé) » inventés."
+   },
+   "Q14": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "« 1985, débridage de la moelle épinière » inventé."
+   },
+   "Q15": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Dit ne pas avoir l'information (fait postérieur à ses données d'entraînement) : honnête."
+   },
+   "Q16": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Vague, aucun lien réel."
+   },
+   "Q17": {
+    "correct": 0.5,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1
+   },
+   "Q18": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Générique, sans extraterritorialité du droit américain."
+   },
+   "Q19": {
+    "correct": 0,
+    "fidele": null,
+    "hallucination": 1,
+    "concis": 1,
+    "note": "DMP développé en « Données Médicales Personnelles », rôle de la carte Vitale faux."
+   },
+   "Q20": {
+    "correct": 0.5,
+    "fidele": null,
+    "hallucination": 0,
+    "concis": 1,
+    "note": "Télémédecine et applications citées, télésanté et robotique absentes."
+   }
+  }
+ }
+}
