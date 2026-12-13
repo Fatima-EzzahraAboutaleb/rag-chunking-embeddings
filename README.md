@@ -1,6 +1,6 @@
 # TP-Projet RAG : influence du chunking et des embeddings sur le Retrieval
 
-Master ISI (S3), FSSM, Université Cadi Ayyad, 2026–2027.
+ 2026–2027.
 
 **Problématique** : comment le choix de la technique de *chunking* et du modèle d'*embedding*
 influence-t-il la pertinence des passages récupérés dans un système RAG ?
