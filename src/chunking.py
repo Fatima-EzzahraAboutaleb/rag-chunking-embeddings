@@ -382,8 +382,15 @@ if __name__ == "__main__":
 
     df = pd.DataFrame(rows)
     pd.set_option("display.width", 200)
-    print("=== Statistiques de découpage ===")
-    print(df.drop(columns=["car_total", "parametres"]).to_string(index=False))
+    # Deux tableaux étroits, lisibles dans un terminal (captures d'écran)
+    print("=== Tableau 1 : nombre et taille des chunks ===")
+    print(df[["config", "technique", "nb_chunks", "car_moy", "car_min", "car_max",
+              "mots_moy", "mots_min", "mots_max"]].to_string(index=False))
+    print("\n=== Tableau 2 : cohérence des chunks (%) ===")
+    print(df[["config", "parametres", "%_mot_coupe", "%_fin_phrase", "%_multi_sections"]]
+          .rename(columns={"%_mot_coupe": "mot coupé", "%_fin_phrase": "fin de phrase",
+                           "%_multi_sections": "multi-sections"})
+          .to_string(index=False))
 
     long_pars = sum(e - s > 1000 for d in docs for s, e in paragraph_spans(d))
     n_pars = sum(len(paragraph_spans(d)) for d in docs)
