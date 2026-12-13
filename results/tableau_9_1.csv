@@ -1,0 +1,5 @@
+﻿chunking,config,precision@5,recall@5,mrr,nb_chunks
+Character-based,C3,0.18,0.6,0.543,632
+Word-based,W3,0.18,0.642,0.546,481
+Sentence-based,S3,0.21,0.667,0.614,358
+Paragraph-based,P2,0.17,0.633,0.487,396

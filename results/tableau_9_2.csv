@@ -1,0 +1,4 @@
+﻿modele,config,precision@5,recall@5,mrr,temps_requete_ms,temps_embedding_s
+MiniLM,P2,0.17,0.633,0.487,10.959,0.323
+Multilingual-E5,P2,0.3,0.975,0.91,18.004,1.034
+BGE-M3,P2,0.27,0.892,0.885,31.419,3.129

@@ -28,6 +28,7 @@ from questions import Question, load_questions
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "results"
 MIN_COVERAGE = 0.5
+N_REPEAT = 5          # répétitions par question pour la mesure du temps (médiane)
 
 
 # =============================================================== 8.5 : métriques
@@ -95,11 +96,18 @@ def run(configs: list[str], models: list[str], questions: list[Question]):
             store = build_store(model, config, save=False)
             rel = {q.id: relevant_chunk_ids(q, chunks) for q in questions}
 
-            # une question à la fois, pour mesurer le temps moyen par question
+            # une question à la fois, pour mesurer le temps moyen par question.
+            # Échauffement (GPU) puis médiane de N_REPEAT mesures : une mesure unique varie
+            # de +/- 30 % d'une exécution à l'autre.
+            for q in questions[:3]:
+                search(store, [q.question], K)
             q_times, rows = [], []
             for q in questions:
-                hits, t = search(store, [q.question], K)
-                q_times.append(t["encode_ms"] + t["search_ms"])
+                times = []
+                for _ in range(N_REPEAT):
+                    hits, t = search(store, [q.question], K)
+                    times.append(t["encode_ms"] + t["search_ms"])
+                q_times.append(float(np.median(times)))
                 retrieved = [h.chunk.chunk_id for h in hits[0]]
                 m = evaluate_retrieval(retrieved, rel[q.id], K)
                 rows.append({
