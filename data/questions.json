@@ -62,7 +62,9 @@
       "reponse_attendue": "Dépôt du dossier auprès d'un organisme accrédité (COFRAC), puis double audit : documentaire puis sur site ; trois mois pour corriger les non-conformités.",
       "references": [
         {"source": "08_certification_des_hebergeurs_de_donnees_de_sante.txt", "evidence": [
-          "Après le dépôt du dossier auprès d'un organisme accrédité (COFRAC ou équivalent), un double audit est réalisé. Un premier audit documentaire, suivi d'un audit sur site."]}
+          "Après le dépôt du dossier auprès d'un organisme accrédité (COFRAC ou équivalent), un double audit est réalisé. Un premier audit documentaire, suivi d'un audit sur site."]},
+        {"source": "08_certification_des_hebergeurs_de_donnees_de_sante.txt", "evidence": [
+          "En cas de non-conformité sur certains aspects de l'audit sur site, l'hébergeur dispose d'un délai de trois mois pour modifier les éléments non-conformes."]}
       ]
     },
     {
@@ -185,7 +187,8 @@
         {"source": "03_dossier_medical_partage.txt", "evidence": [
           "La sécurité d'accès est assurée par la carte Vitale et par la carte professionnelle de santé."]},
         {"source": "09_carte_vitale.txt", "evidence": [
-          "La carte Vitale est la carte d'assurance maladie de l'assurance maladie en France."]}
+          "La carte Vitale est la carte d'assurance maladie de l'assurance maladie en France.",
+          "c’est une carte à puce au format carte de crédit (plus précisément au format ID1) permettant de justifier les droits du titulaire de la carte"]}
       ]
     },
     {

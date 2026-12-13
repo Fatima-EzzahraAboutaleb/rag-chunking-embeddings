@@ -5,7 +5,7 @@ Q03,Définition,Qu'est-ce que le quantified self ?,1,1,12_quantified_self
 Q04,Définition,Qu'est-ce que FHIR ?,1,1,16_fast_healthcare_interoperability_resources
 Q05,Définition,Qu'est-ce qu'un robot médical ?,1,1,13_robot_medical
 Q06,Mécanisme / fonctionnement,Comment fonctionne l'imagerie par résonance magnétique ?,1,1,14_imagerie_medicale
-Q07,Mécanisme / fonctionnement,Comment se déroule la procédure de certification d'un hébergeur de données de santé ?,1,1,08_certification_des_hebergeurs_de_donnees_de_sante
+Q07,Mécanisme / fonctionnement,Comment se déroule la procédure de certification d'un hébergeur de données de santé ?,2,1,08_certification_des_hebergeurs_de_donnees_de_sante
 Q08,Mécanisme / fonctionnement,Comment l'accès du patient à son dossier médical partagé est-il sécurisé ?,1,1,03_dossier_medical_partage
 Q09,Mécanisme / fonctionnement,Comment un compte Mon espace santé est-il créé et comment peut-on s'y opposer ?,2,1,04_mon_espace_sante
 Q10,Mécanisme / fonctionnement,En quoi consiste la télésurveillance médicale ?,1,1,02_telemedecine

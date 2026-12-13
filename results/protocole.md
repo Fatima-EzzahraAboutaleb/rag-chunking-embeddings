@@ -48,7 +48,7 @@ En complément, les 15 configurations de chunking (C1 à P3) seront évaluées a
 | Q04 | Définition | Qu'est-ce que FHIR ? | D16 |
 | Q05 | Définition | Qu'est-ce qu'un robot médical ? | D13 |
 | Q06 | Mécanisme | Comment fonctionne l'imagerie par résonance magnétique ? | D14 |
-| Q07 | Mécanisme | Comment se déroule la procédure de certification d'un hébergeur de données de santé ? | D08 |
+| Q07 | Mécanisme | Comment se déroule la procédure de certification d'un hébergeur de données de santé ? | D08 (2 réf.) |
 | Q08 | Mécanisme | Comment l'accès du patient à son dossier médical partagé est-il sécurisé ? | D03 |
 | Q09 | Mécanisme | Comment un compte Mon espace santé est-il créé et comment peut-on s'y opposer ? | D04 (2 réf.) |
 | Q10 | Mécanisme | En quoi consiste la télésurveillance médicale ? | D02 |
@@ -63,7 +63,7 @@ En complément, les 15 configurations de chunking (C1 à P3) seront évaluées a
 | Q19 | Multi-docs | Quelles cartes à puce sécurisent l'accès au DMP, et à quoi sert la carte Vitale ? | D03, D09 |
 | Q20 | Multi-docs | Quelles sont les composantes de l'e-santé et comment la télémédecine et la santé mobile s'y rattachent-elles ? | D01, D02, D11 |
 
-Au total : 28 références (informations nécessaires) et 33 passages localisés.
+Au total : 29 références (informations nécessaires) et 35 passages localisés.
 
 **Choix de conception**
 - Les questions sont **formulées différemment du texte source** : par exemple « Que désigne le terme mHealth ? » pour un texte qui dit « La mHealth (également appelée m-health…) est l'abréviation… ». La recherche doit donc être sémantique et pas seulement lexicale.
@@ -96,5 +96,7 @@ Un chunk récupéré est jugé **pertinent pour une référence** s'il couvre **
 - **Precision@5** = (nombre de chunks du Top-5 pertinents pour au moins une référence) / 5
 - **Recall@5** = (nombre de références couvertes par au moins un chunk du Top-5) / (nombre de références de la question)
 - **Reciprocal Rank** = 1 / rang du premier chunk pertinent (0 si aucun dans le Top-5) ; MRR = moyenne sur les 20 questions.
+
+**Révision** : après la 1re évaluation, les références de Q07 (2e référence : délai de trois mois) et Q19 (variante : « justifier les droits ») ont été complétées pour correspondre aux réponses attendues ; voir `analyse_evaluation.md` §1.
 
 **Limite connue** : pour une question à une seule référence, au mieux 1 ou 2 chunks du Top-5 peuvent être pertinents (2 si l'overlap duplique la phrase). La Precision@5 est donc **plafonnée** (environ 0,2 à 0,4) : c'est normal, et c'est la même pour toutes les configurations. Le Recall@5 et le MRR seront les indicateurs les plus parlants.

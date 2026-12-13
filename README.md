@@ -15,7 +15,7 @@ Licence CC BY-SA 4.0. Les URL et révisions sont listées dans [`data/sources.cs
 3. Embedding : 3 modèles (MiniLM, Multilingual-E5, BGE-M3) : `src/embeddings.py`, analyse dans [`results/analyse_embeddings.md`](results/analyse_embeddings.md)
 4. Indexation FAISS (`IndexFlatIP`, vecteurs normalisés) : `src/indexing.py`, analyse dans [`results/analyse_faiss.md`](results/analyse_faiss.md)
 5. Protocole : 20 questions de référence (`data/questions.json`), voir [`results/protocole.md`](results/protocole.md)
-6. Recherche Top-K, puis évaluation (Precision@5, Recall@5, MRR)
+6. Évaluation (Precision@5, Recall@5, MRR, temps) : `src/evaluation.py`, analyse dans [`results/analyse_evaluation.md`](results/analyse_evaluation.md)
 7. Génération de réponses avec un LLM (Top-3)
 
 ## Installation
@@ -36,6 +36,7 @@ python src/embeddings.py        # 3 modèles x 15 configurations + similarité A
 python src/questions.py         # valide les 20 questions de référence (data/questions.json)
 python src/indexing.py          # 12 index FAISS (E01-E12) + démonstration Top-5
 python src/indexing.py -q "Qu'est-ce que FHIR ?" -c P2 -m BGE-M3   # recherche libre
+python src/evaluation.py        # Precision@5, Recall@5, MRR, temps : 15 configurations x 3 modèles
 ```
 
 ## Structure
