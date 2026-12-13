@@ -46,6 +46,7 @@ ARTICLES = [
 DROP_SECTIONS = {
     "notes et références", "références", "notes", "voir aussi", "liens externes",
     "articles connexes", "bibliographie", "annexes", "sources", "lien externe",
+    "notes & références", "notes et sources", "références et notes",
 }
 
 

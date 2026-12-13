@@ -16,26 +16,26 @@ Matériel : GPU NVIDIA RTX 3050 Ti Laptop (4 Go), demi-précision (fp16) pour le
 
 ## 2. Encodage des chunks (5.2)
 
-Les 15 configurations de chunking représentent 7 398 chunks par modèle.
+Les 15 configurations de chunking représentent 7 392 chunks par modèle.
 
 | Modèle | Dimension | Temps total | ms / chunk | Taille totale des vecteurs |
 |---|---:|---:|---:|---:|
-| MiniLM | 384 | 6,1 s | 0,88 | 11,4 Mo |
-| Multilingual-E5 | 768 | 17,5 s | 2,88 | 22,8 Mo |
-| BGE-M3 | 1024 | 51,2 s | 8,60 | 30,3 Mo |
+| MiniLM | 384 | 5,4 s | 0,79 | 11,4 Mo |
+| Multilingual-E5 | 768 | 17,3 s | 2,87 | 22,7 Mo |
+| BGE-M3 | 1024 | 51,5 s | 8,67 | 30,3 Mo |
 
 Configurations retenues :
 
 | Config | MiniLM | Multilingual-E5 | BGE-M3 |
 |---|---|---|---|
-| C3 (632 chunks) | 0,44 s / 0,97 Mo | 1,30 s / 1,94 Mo | 3,74 s / 2,59 Mo |
-| W3 (481 chunks) | 0,43 s / 0,74 Mo | 1,27 s / 1,48 Mo | 3,69 s / 1,97 Mo |
-| S3 (358 chunks) | 0,32 s / 0,55 Mo | 1,32 s / 1,10 Mo | 3,91 s / 1,47 Mo |
-| P2 (397 chunks) | 0,40 s / 0,61 Mo | 1,05 s / 1,22 Mo | 3,05 s / 1,63 Mo |
+| C3 (632 chunks) | 0,44 s / 0,97 Mo | 1,30 s / 1,94 Mo | 3,75 s / 2,59 Mo |
+| W3 (481 chunks) | 0,40 s / 0,74 Mo | 1,27 s / 1,48 Mo | 3,72 s / 1,97 Mo |
+| S3 (358 chunks) | 0,33 s / 0,55 Mo | 1,30 s / 1,10 Mo | 3,94 s / 1,47 Mo |
+| P2 (396 chunks) | 0,32 s / 0,61 Mo | 1,03 s / 1,22 Mo | 3,13 s / 1,62 Mo |
 
 **Taille des représentations** : taille = nombre de chunks × dimension × 4 octets (float32). Un vecteur pèse 1,5 Ko avec MiniLM, 3 Ko avec E5 et 4 Ko avec BGE-M3. À nombre de chunks égal, BGE-M3 occupe donc 2,7 fois plus de place que MiniLM.
 
-**Temps** : BGE-M3 est environ 10 fois plus lent que MiniLM par chunk, et E5 environ 3 fois plus lent. Cela s'explique par la taille des modèles : 22 M paramètres pour MiniLM (6 couches), 278 M pour E5 (12 couches) et 568 M pour BGE-M3 (24 couches). BGE-M3 lit aussi les chunks en entier (jusqu'à 8 192 tokens), alors que MiniLM s'arrête à 256 tokens, ce qui fait moins de calcul pour MiniLM sur les chunks longs.
+**Temps** : BGE-M3 est environ 11 fois plus lent que MiniLM par chunk, et E5 environ 3,6 fois plus lent. Cela s'explique par la taille des modèles : 22 M paramètres pour MiniLM (6 couches), 278 M pour E5 (12 couches) et 568 M pour BGE-M3 (24 couches). BGE-M3 lit aussi les chunks en entier (jusqu'à 8 192 tokens), alors que MiniLM s'arrête à 256 tokens, ce qui fait moins de calcul pour MiniLM sur les chunks longs.
 
 Remarques :
 - Le chargement initial (téléchargement compris) n'est pas compté : seul l'encodage est mesuré.

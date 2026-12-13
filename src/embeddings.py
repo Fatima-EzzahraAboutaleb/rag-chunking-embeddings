@@ -113,11 +113,19 @@ def get_chunk_embeddings(key: str, config: str, force: bool = False) -> tuple[np
     Retourne (matrice n x dim, infos de temps)."""
     from chunking import load_chunks
 
-    path, meta_path = emb_path(key, config), emb_path(key, config).with_suffix(".json")
-    if path.exists() and meta_path.exists() and not force:
-        return np.load(path), json.loads(meta_path.read_text())
+    import hashlib
 
     texts = [c.text for c in load_chunks(config)]
+    # empreinte des textes : si le corpus ou le découpage change, le cache est invalidé
+    digest = hashlib.sha1("\x00".join(texts).encode("utf-8")).hexdigest()
+
+    path, meta_path = emb_path(key, config), emb_path(key, config).with_suffix(".json")
+    if path.exists() and meta_path.exists() and not force:
+        meta = json.loads(meta_path.read_text())
+        if meta.get("sha1") == digest:
+            return np.load(path), meta
+        print(f"  [{key} {config}] chunks modifiés depuis le dernier encodage -> réencodage")
+
     load_model(key)
     sync()
     t0 = time.perf_counter()
@@ -128,7 +136,7 @@ def get_chunk_embeddings(key: str, config: str, force: bool = False) -> tuple[np
     EMB_DIR.mkdir(parents=True, exist_ok=True)
     np.save(path, emb)
     meta = {"model": key, "config": config, "n_chunks": len(texts), "dim": int(emb.shape[1]),
-            "encode_s": round(elapsed, 3), "device": DEVICE}
+            "encode_s": round(elapsed, 3), "device": DEVICE, "sha1": digest}
     meta_path.write_text(json.dumps(meta))
     return emb, meta
 

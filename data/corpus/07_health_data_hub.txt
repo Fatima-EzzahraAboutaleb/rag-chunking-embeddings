@@ -35,7 +35,3 @@ En mars 2024, le Conseil d'État se voit présenter une demande de référé pou
 En novembre 2024, le Conseil d'État juge sur le fond que la décision de la CNIL « n'a pas, contrairement à ce qui est soutenu, entaché sa délibération d'irrégularité » et que les serveurs qui hébergent les données de santé étant situés en France, le projet EMC2 ne peut autoriser le transfert de données hors du territoire français. Il note que Microsoft n'est pas qualifiée SecNumCloud mais est certifiée HDS (hébergeur de données de santé) et que le projet garantit entre autres la pseudonymisation des données. Philippe Latombe estime néanmoins que les arguments donnés sont inadaptés, car la certification HDS n'entraîne aucune qualification ni audit de Microsoft et que la pseudonymisation permet par définition de désanonymiser les données et qu'aucun chiffrement n'est fait durant le transport des données. Il indique enfin qu'il existerait « d’autres saisines du Conseil d’État dans d’autres chambres ».
 
 En mars 2026, le Conseil d'État valide la conformité du Health Data Hub géré par Microsoft avec le RGPD quand bien même le contrat est géré à l'aide de technologies étrangères.
-
-== Notes & références ==
-
-Cet article est partiellement ou en totalité issu de l'article intitulé « Dossier médical partagé » (voir la liste des auteurs).

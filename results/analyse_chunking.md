@@ -1,6 +1,6 @@
 # Exercice 2 : comparaison des techniques de chunking
 
-Corpus : 17 documents, 250 721 caractères, 718 paragraphes, 1 428 phrases.
+Corpus : 17 documents, 250 591 caractères, 717 paragraphes, 1 427 phrases.
 Code : `src/chunking.py`. Tableau complet : `results/chunking_stats.csv`. Figure : `results/figures/chunking_stats.png`.
 
 ## 1. Choix d'implémentation (communs aux 4 techniques)
@@ -15,21 +15,21 @@ Code : `src/chunking.py`. Tableau complet : `results/chunking_stats.csv`. Figure
 
 | Config | Paramètres | Nb chunks | Car. moy (min–max) | Mots moy (min–max) | % mot coupé | % fin de phrase | % multi-sections |
 |---|---|---:|---|---|---:|---:|---:|
-| C1 | 200 car., overlap 0 | 1263 | 198 (21–200) | 31 (3–42) | 87,3 | 2,8 | 14,8 |
-| C2 | 500 car., overlap 0 | 510 | 491 (19–500) | 76 (3–94) | 84,7 | 4,1 | 33,1 |
-| C3 | 500 car., overlap 100 | 632 | 494 (103–500) | 76 (14–94) | 83,4 | 4,0 | 33,7 |
-| C4 | 1000 car., overlap 200 | 319 | 975 (221–1000) | 149 (35–175) | 85,6 | 5,6 | 58,0 |
-| W1 | 50 mots, overlap 0 | 774 | 323 (9–411) | 49 (1–50) | 0 | 6,1 | 23,8 |
-| W2 | 100 mots, overlap 0 | 389 | 644 (11–789) | 98 (1–100) | 0 | 8,5 | 41,6 |
-| W3 | 100 mots, overlap 20 | 481 | 647 (149–779) | 99 (23–100) | 0 | 7,7 | 42,6 |
-| W4 | 200 mots, overlap 40 | 240 | 1287 (431–1515) | 196 (71–200) | 0 | 12,5 | 66,7 |
-| S1 | 3 phrases, overlap 0 | 484 | 517 (36–1637) | 79 (3–233) | 0 | 97,9 | 24,2 |
-| S2 | 5 phrases, overlap 0 | 292 | 857 (69–2311) | 131 (5–337) | 0 | 97,6 | 46,6 |
-| S3 | 5 phrases, overlap 1 | 358 | 868 (69–2276) | 132 (5–355) | 0 | 98,6 | 46,6 |
-| S4 | 8 phrases, overlap 2 | 238 | 1380 (260–3258) | 211 (43–486) | 0 | 97,1 | 67,2 |
-| P1 | ≤ 500 car. | 722 | 346 (13–500) | 53 (2–91) | 0 | 95,3 | 0 |
-| P2 | ≤ 1000 car. | 397 | 630 (71–997) | 96 (9–169) | 0 | 98,5 | 0 |
-| P3 | ≤ 1500 car. | 299 | 837 (84–1499) | 128 (9–247) | 0 | 98,7 | 0 |
+| C1 | 200 car., overlap 0 | 1262 | 198 (21–200) | 31 (3–42) | 87,2 | 2,8 | 14,7 |
+| C2 | 500 car., overlap 0 | 510 | 491 (19–500) | 76 (3–94) | 84,7 | 4,1 | 32,9 |
+| C3 | 500 car., overlap 100 | 632 | 494 (103–500) | 76 (14–94) | 83,4 | 4,0 | 33,5 |
+| C4 | 1000 car., overlap 200 | 319 | 975 (221–1000) | 149 (35–175) | 85,6 | 5,6 | 57,7 |
+| W1 | 50 mots, overlap 0 | 773 | 323 (11–411) | 49 (1–50) | 0 | 6,1 | 23,7 |
+| W2 | 100 mots, overlap 0 | 389 | 643 (11–789) | 98 (1–100) | 0 | 8,5 | 41,4 |
+| W3 | 100 mots, overlap 20 | 481 | 647 (149–779) | 99 (23–100) | 0 | 7,7 | 42,4 |
+| W4 | 200 mots, overlap 40 | 240 | 1286 (301–1515) | 196 (50–200) | 0 | 12,5 | 66,2 |
+| S1 | 3 phrases, overlap 0 | 483 | 517 (36–1637) | 79 (3–233) | 0 | 97,9 | 24,2 |
+| S2 | 5 phrases, overlap 0 | 292 | 857 (69–2311) | 131 (5–337) | 0 | 97,6 | 46,2 |
+| S3 | 5 phrases, overlap 1 | 358 | 867 (69–2276) | 132 (5–355) | 0 | 98,6 | 46,4 |
+| S4 | 8 phrases, overlap 2 | 238 | 1380 (260–3258) | 210 (43–486) | 0 | 97,1 | 66,8 |
+| P1 | ≤ 500 car. | 721 | 346 (13–500) | 53 (2–91) | 0 | 95,3 | 0 |
+| P2 | ≤ 1000 car. | 396 | 631 (71–997) | 96 (9–169) | 0 | 98,5 | 0 |
+| P3 | ≤ 1500 car. | 298 | 839 (84–1499) | 128 (9–247) | 0 | 98,7 | 0 |
 
 Indicateurs de cohérence :
 - **% mot coupé** : part des chunks qui commencent ou finissent au milieu d'un mot.
@@ -38,10 +38,10 @@ Indicateurs de cohérence :
 
 ## 3. Observations
 
-- **Nombre de chunks** : il diminue quand la taille augmente, et l'overlap l'augmente (C2 → C3 : +24 % ; W2 → W3 : +24 % ; S2 → S3 : +23 %). L'overlap a aussi un coût d'indexation : le texte total indexé passe de 250 k à environ 312 k caractères pour C3.
+- **Nombre de chunks** : il diminue quand la taille augmente, et l'overlap l'augmente (C2 → C3 : +24 % ; W2 → W3 : +24 % ; S2 → S3 : +23 %). L'overlap a aussi un coût d'indexation : le texte total indexé passe d'environ 250 k à 312 k caractères pour C3.
 - **Régularité de la taille** : par caractères, la taille est quasi constante, tandis que par phrases elle varie fortement (S2 : de 69 à 2 311 caractères). Une phrase du corpus peut dépasser 500 caractères (26 cas). À l'inverse, 5 éléments de liste ne font que 69 caractères (chunk S3-D13-0010 : « Électrophysiologie ⏎ Gynécologie ⏎ … »).
 - **Derniers chunks** : la fin d'un document produit des chunks résiduels très courts (W1 et W2 : 1 mot ; C2 : 19 caractères), peu informatifs mais indexés comme les autres.
-- **Frontières sémantiques** : seule la technique par paragraphes ne mélange jamais deux sections (0 %). Pour les autres, plus la fenêtre est grande, plus elle chevauche plusieurs sections (jusqu'à 67 % pour W4 et S4).
+- **Frontières sémantiques** : seule la technique par paragraphes ne mélange jamais deux sections (0 %). Pour les autres, plus la fenêtre est grande, plus elle chevauche plusieurs sections (jusqu'à 66 à 67 % pour W4 et S4).
 
 ## 4. Avantages et limites par technique
 
@@ -55,7 +55,7 @@ Indicateurs de cohérence :
 ## 5. Questions d'analyse (§4.6)
 
 **1. Chunks trop petits ou trop grands ?**
-- **Trop petits** (C1, W1, P1) : le chunk manque de contexte. Par exemple, « Les cartes vitale 1 ter et 2 contiennent des volets E128, E112 et E111. » ne dit pas de quoi parlent ces volets. Le nombre de vecteurs augmente (1 263 pour C1), et une réponse répartie sur plusieurs chunks est mal retrouvée avec K = 5.
+- **Trop petits** (C1, W1, P1) : le chunk manque de contexte. Par exemple, « Les cartes vitale 1 ter et 2 contiennent des volets E128, E112 et E111. » ne dit pas de quoi parlent ces volets. Le nombre de vecteurs augmente (1 262 pour C1), et une réponse répartie sur plusieurs chunks est mal retrouvée avec K = 5.
 - **Trop grands** (C4, W4, S4) : le chunk mélange plusieurs thèmes (67 % multi-sections pour S4), son embedding est une « moyenne » moins discriminante, et le LLM reçoit plus de bruit. De plus, **les modèles tronquent les entrées trop longues** : MiniLM est limité à 256 tokens, E5 à 512 tokens et BGE-M3 à 8 192 tokens. Sur notre corpus, on mesure environ **3,3 caractères par token** avec le tokenizer de MiniLM, donc 256 tokens correspondent à environ 850 caractères. La part de chunks tronqués par MiniLM est la suivante :
 
 | Config | Tokens moy (max) | % tronqués par MiniLM |
@@ -65,11 +65,11 @@ Indicateurs de cohérence :
 | W1 / W2 / W3 | 99 / 195 / 196 (max 242) | 0 |
 | W4 | 387 (462) | 97,5 |
 | S1 | 157 (468) | 8,7 |
-| S2 / S3 | 259 / 262 (max 680) | 40,8 / 43,0 |
+| S2 / S3 | 259 / 262 (max 680) | 40,4 / 43,0 |
 | S4 | 415 (922) | 89,9 |
 | P1 | 106 (172) | 0 |
-| P2 | 191 (320) | 24,4 |
-| P3 | 253 (468) | 46,8 |
+| P2 | 191 (320) | 24,5 |
+| P3 | 253 (468) | 47,0 |
 
 Pour les configurations C4, W4 et S4, la fin de presque tous les chunks est **invisible pour MiniLM** : l'information est indexée en texte mais absente du vecteur. C'est un biais à garder en tête lors de la comparaison des embeddings, car BGE-M3 n'a pas ce problème.
 
@@ -87,7 +87,7 @@ Non :
 - Le tokenizer se trompe sur les abréviations (« Dr. », « p. ex. »). Il a fallu les ajouter manuellement.
 - Les listes produisent des « phrases » sans verbe (« Gynécologie »).
 - Les pronoms et références (« Il », « Cette technologie ») dépendent de la phrase précédente, qui peut se trouver dans un autre chunk.
-- Grouper N phrases peut réunir deux sections différentes (47 % des chunks en S2/S3).
+- Grouper N phrases peut réunir deux sections différentes (46 % des chunks en S2/S3).
 - La taille devient imprévisible (jusqu'à 3 258 caractères), ce qui entraîne une troncature par le modèle.
 
 **6. Difficultés du découpage par paragraphes ?**
@@ -105,7 +105,7 @@ Choix **provisoire** : une configuration intermédiaire par technique, avec over
 |---|---|---:|---:|---:|
 | Character-based | **C3** (500 / 100) | 494 | 632 | 0 |
 | Word-based | **W3** (100 / 20) | 647 | 481 | 0 |
-| Sentence-based | **S3** (5 / 1) | 868 | 358 | 43,0 |
-| Paragraph-based | **P2** (≤ 1000) | 630 | 397 | 24,4 |
+| Sentence-based | **S3** (5 / 1) | 867 | 358 | 43,0 |
+| Paragraph-based | **P2** (≤ 1000) | 631 | 396 | 24,5 |
 
 ⚠️ S3 et P2 sont partiellement tronqués par MiniLM, ce qui les désavantage face à C3 et W3. Encoder un corpus de cette taille avec MiniLM ne prend que quelques secondes. La décision finale sera donc prise **à l'Exercice 7, en évaluant les 15 configurations avec MiniLM**, puis en retenant la meilleure configuration de chaque technique pour la matrice E01–E12. Ce choix fondé sur les données est plus défendable qu'un choix a priori.

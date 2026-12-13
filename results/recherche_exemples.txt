@@ -1,0 +1,444 @@
+
+====================================================================================================
+Q1 : Qu'est-ce que le dossier médical partagé ?
+====================================================================================================
+
+--- C3 (Character-based) + MiniLM | encodage 12.5 ms, recherche 0.78 ms
+  #1  score=0.8125  03_dossier_medical_partage.txt  §Controverses > Mise en place du DMP | Controverses > Mise en œuvre du DMP
+      « abinets libéraux. Le patient peut également créer lui-même son DMP depuis le site Ameli ou encore depuis le site mon-dmp.fr.  Le dossier médical partagé est confié à la Caisse nationale de l'assurance maladie des travail [...] »
+  #2  score=0.7603  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #3  score=0.7423  03_dossier_medical_partage.txt  §Historique | Historique > Lancement
+      « qué la mise en place d'un dossier médical informatique afin de faire des économies et améliorer les diagnostics.  Le projet est lancé par la loi du 13 août 2004 relative à l'assurance maladie.  Afin de mettre en œuvre le [...] »
+  #4  score=0.7294  05_dossier_patient_informatise.txt  §En France
+      « encore peu interopérables.  En France, le dossier médical partagé (DMP) est le dossier patient informatisé, opérationnel depuis 2011 et relancé avec le Covid-19 et la télémédecine.  Il est intégré à partir de 2021 au nou [...] »
+  #5  score=0.6998  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP | Controverses > Risque de piratage
+      « ment efficaces que s’ils sont conviviaux, agiles et interopérables et s’ils contiennent toutes les informations utiles pour le traitement des patients. De ce point de vue, le dossier médical partagé, dont la création n’e [...] »
+
+--- C3 (Character-based) + Multilingual-E5 | encodage 20.4 ms, recherche 0.26 ms
+  #1  score=0.9023  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.8914  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « omique ; pour la détection précoce de problèmes sanitaires, comme cela est prévu aux États-Unis dès 2013-2014 sur la base d'un guide en cours de validation.  La création d'un dossier médical partagé se fait à la demande  [...] »
+  #3  score=0.8822  03_dossier_medical_partage.txt  §Historique | Historique > Lancement
+      « qué la mise en place d'un dossier médical informatique afin de faire des économies et améliorer les diagnostics.  Le projet est lancé par la loi du 13 août 2004 relative à l'assurance maladie.  Afin de mettre en œuvre le [...] »
+  #4  score=0.8771  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP | Controverses > Risque de piratage
+      « ment efficaces que s’ils sont conviviaux, agiles et interopérables et s’ils contiennent toutes les informations utiles pour le traitement des patients. De ce point de vue, le dossier médical partagé, dont la création n’e [...] »
+  #5  score=0.8759  03_dossier_medical_partage.txt  §Controverses > Mise en place du DMP | Controverses > Mise en œuvre du DMP
+      « abinets libéraux. Le patient peut également créer lui-même son DMP depuis le site Ameli ou encore depuis le site mon-dmp.fr.  Le dossier médical partagé est confié à la Caisse nationale de l'assurance maladie des travail [...] »
+
+--- C3 (Character-based) + BGE-M3 | encodage 33.0 ms, recherche 0.26 ms
+  #1  score=0.7209  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.7025  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « omique ; pour la détection précoce de problèmes sanitaires, comme cela est prévu aux États-Unis dès 2013-2014 sur la base d'un guide en cours de validation.  La création d'un dossier médical partagé se fait à la demande  [...] »
+  #3  score=0.6955  03_dossier_medical_partage.txt  §Historique | Historique > Lancement
+      « qué la mise en place d'un dossier médical informatique afin de faire des économies et améliorer les diagnostics.  Le projet est lancé par la loi du 13 août 2004 relative à l'assurance maladie.  Afin de mettre en œuvre le [...] »
+  #4  score=0.6930  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+  #5  score=0.6822  05_dossier_patient_informatise.txt  §En France
+      « encore peu interopérables.  En France, le dossier médical partagé (DMP) est le dossier patient informatisé, opérationnel depuis 2011 et relancé avec le Covid-19 et la télémédecine.  Il est intégré à partir de 2021 au nou [...] »
+
+--- W3 (Word-based) + MiniLM | encodage 9.4 ms, recherche 0.10 ms
+  #1  score=0.7722  03_dossier_medical_partage.txt  §Controverses > Mise en place du DMP | Controverses > Mise en œuvre du DMP
+      « par des agents des CPAM dans les sites d'accueil du public des Caisses primaires et toujours au sein des établissements de soins hospitaliers à des patients ou encore les cabinets libéraux. Le patient peut également crée [...] »
+  #2  score=0.7338  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP | Controverses > Risque de piratage
+      « le dossier médical partagé, « ne seront vraiment efficaces que s’ils sont conviviaux, agiles et interopérables et s’ils contiennent toutes les informations utiles pour le traitement des patients. De ce point de vue, le d [...] »
+  #3  score=0.7277  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #4  score=0.7170  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « de mieux coordonner les soins, ce qui a été handicapé par la mise en place de l'outil  Dans le futur, il pourrait aussi avoir un intérêt épidémiologique et écoépidémiologique pour la surveillance syndromique ; pour la dé [...] »
+  #5  score=0.6880  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+
+--- W3 (Word-based) + Multilingual-E5 | encodage 21.0 ms, recherche 0.19 ms
+  #1  score=0.8963  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.8849  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « de mieux coordonner les soins, ce qui a été handicapé par la mise en place de l'outil  Dans le futur, il pourrait aussi avoir un intérêt épidémiologique et écoépidémiologique pour la surveillance syndromique ; pour la dé [...] »
+  #3  score=0.8815  03_dossier_medical_partage.txt  §Controverses > Mise en place du DMP | Controverses > Mise en œuvre du DMP
+      « par des agents des CPAM dans les sites d'accueil du public des Caisses primaires et toujours au sein des établissements de soins hospitaliers à des patients ou encore les cabinets libéraux. Le patient peut également crée [...] »
+  #4  score=0.8766  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+  #5  score=0.8738  03_dossier_medical_partage.txt  §Historique | Historique > Lancement
+      « relative à l'assurance maladie.  Afin de mettre en œuvre le dossier médical partagé, un groupement d’intérêt public (GIP), le Groupement de préfiguration du dossier médical partagé, a été constitué en avril 2005, regroup [...] »
+
+--- W3 (Word-based) + BGE-M3 | encodage 34.0 ms, recherche 0.23 ms
+  #1  score=0.7180  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.7076  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP | Controverses > Risque de piratage
+      « le dossier médical partagé, « ne seront vraiment efficaces que s’ils sont conviviaux, agiles et interopérables et s’ils contiennent toutes les informations utiles pour le traitement des patients. De ce point de vue, le d [...] »
+  #3  score=0.6885  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+  #4  score=0.6868  03_dossier_medical_partage.txt  §Controverses > Mise en place du DMP | Controverses > Mise en œuvre du DMP
+      « par des agents des CPAM dans les sites d'accueil du public des Caisses primaires et toujours au sein des établissements de soins hospitaliers à des patients ou encore les cabinets libéraux. Le patient peut également crée [...] »
+  #5  score=0.6785  03_dossier_medical_partage.txt  §Historique | Historique > Lancement
+      « relative à l'assurance maladie.  Afin de mettre en œuvre le dossier médical partagé, un groupement d’intérêt public (GIP), le Groupement de préfiguration du dossier médical partagé, a été constitué en avril 2005, regroup [...] »
+
+--- S3 (Sentence-based) + MiniLM | encodage 10.6 ms, recherche 0.09 ms
+  #1  score=0.7195  03_dossier_medical_partage.txt  §Introduction | Historique | Historique > Lancement
+      « Tous les usagers qui disposaient d'un DMP avant le 1er juillet 2021 retrouvent leurs données de santé à l'activation de leur MES.  En 1968, il est évoqué la mise en place d'un dossier médical informatique afin de faire d [...] »
+  #2  score=0.6948  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP
+      « La création et la mise à jour du dossier médical partagé représentent une charge de travail supplémentaire pour le médecin généraliste, notamment. Aucune rémunération particulière n'a été prévue. Ce coût caché est actuel [...] »
+  #3  score=0.6904  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+  #4  score=0.6517  03_dossier_medical_partage.txt  §Création et accès
+      « Le médecin, ou la structure de soin doit normalement disposer d'un logiciel compatible. Sinon, il est possible de se connecter directement par Internet sur le dossier.  C'est également par Internet que le patient se conn [...] »
+  #5  score=0.6472  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « Un autre objectif est d'accélérer les capacités de l'ensemble des acteurs à produire et à partager des données de santé de manière sécurisée, dans le but de mieux coordonner les soins, ce qui a été handicapé par la mise  [...] »
+
+--- S3 (Sentence-based) + Multilingual-E5 | encodage 18.0 ms, recherche 0.17 ms
+  #1  score=0.8940  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.8792  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+  #3  score=0.8732  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « Un autre objectif est d'accélérer les capacités de l'ensemble des acteurs à produire et à partager des données de santé de manière sécurisée, dans le but de mieux coordonner les soins, ce qui a été handicapé par la mise  [...] »
+  #4  score=0.8731  03_dossier_medical_partage.txt  §Introduction | Historique | Historique > Lancement
+      « Tous les usagers qui disposaient d'un DMP avant le 1er juillet 2021 retrouvent leurs données de santé à l'activation de leur MES.  En 1968, il est évoqué la mise en place d'un dossier médical informatique afin de faire d [...] »
+  #5  score=0.8695  03_dossier_medical_partage.txt  §Controverses > Mise en place du DMP | Controverses > Mise en œuvre du DMP
+      « À la suite d’un rapport de la Cour des comptes diffusé en 2012 critiquant les « insuffisances du pilotage et de la gouvernance de la politique publique en matière d’informatisation du système de santé » et avançant un co [...] »
+
+--- S3 (Sentence-based) + BGE-M3 | encodage 34.2 ms, recherche 0.21 ms
+  #1  score=0.7180  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.6901  03_dossier_medical_partage.txt  §Introduction | Historique | Historique > Lancement
+      « Tous les usagers qui disposaient d'un DMP avant le 1er juillet 2021 retrouvent leurs données de santé à l'activation de leur MES.  En 1968, il est évoqué la mise en place d'un dossier médical informatique afin de faire d [...] »
+  #3  score=0.6865  05_dossier_patient_informatise.txt  §Introduction | En France
+      « Un dossier patient informatisé (DPI), est un dossier informatique rassemblant les données médicales de patients. Le terme désigne également un logiciel dans lequel les agents hospitaliers vont accéder aux informations co [...] »
+  #4  score=0.6691  03_dossier_medical_partage.txt  §Objectifs | Création et accès
+      « Un autre objectif est d'accélérer les capacités de l'ensemble des acteurs à produire et à partager des données de santé de manière sécurisée, dans le but de mieux coordonner les soins, ce qui a été handicapé par la mise  [...] »
+  #5  score=0.6656  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP
+      « Les documents demandés (facture d'électricité par exemple) doivent indiquer le nom et le prénom du demandeur sinon le demandeur doit joindre la copie de la pièce d'identité de l'hébergeant ainsi qu'une attestation sur l' [...] »
+
+--- P2 (Paragraph-based) + MiniLM | encodage 11.8 ms, recherche 0.13 ms
+  #1  score=0.7518  03_dossier_medical_partage.txt  §Historique > Lancement
+      « Afin de mettre en œuvre le dossier médical partagé, un groupement d’intérêt public (GIP), le Groupement de préfiguration du dossier médical partagé, a été constitué en avril 2005, regroupant l’État (ministère de la Santé [...] »
+  #2  score=0.7362  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP
+      « Dans son rapport sur l'avenir de l'assurance maladie (2017), la Cour des comptes estime que la messagerie sécurisée de santé, en cours de déploiement par l’Agence des systèmes d’information en santé, et surtout le dossie [...] »
+  #3  score=0.7123  03_dossier_medical_partage.txt  §Création et accès
+      « La création d'un dossier médical partagé se fait à la demande du patient, par un médecin, ou une structure de soins. Si l'initiative vient du médecin, ou de la structure de soin, le patient doit être informé, et son cons [...] »
+  #4  score=0.6948  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP
+      « La création et la mise à jour du dossier médical partagé représentent une charge de travail supplémentaire pour le médecin généraliste, notamment. Aucune rémunération particulière n'a été prévue. Ce coût caché est actuel [...] »
+  #5  score=0.6907  04_mon_espace_sante.txt  §Histoire > Contexte
+      « Dans l'objectif d'assurer sa souveraineté numérique face aux acteurs privés ou étrangers, l’État français décide en 2004 de créer un service public, le dossier médical partagé (DMP). Lancé en 2004, expérimenté depuis 200 [...] »
+
+--- P2 (Paragraph-based) + Multilingual-E5 | encodage 34.5 ms, recherche 0.31 ms
+  #1  score=0.8940  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.8858  03_dossier_medical_partage.txt  §Création et accès
+      « La création d'un dossier médical partagé se fait à la demande du patient, par un médecin, ou une structure de soins. Si l'initiative vient du médecin, ou de la structure de soin, le patient doit être informé, et son cons [...] »
+  #3  score=0.8697  04_mon_espace_sante.txt  §Histoire > Contexte
+      « Dans l'objectif d'assurer sa souveraineté numérique face aux acteurs privés ou étrangers, l’État français décide en 2004 de créer un service public, le dossier médical partagé (DMP). Lancé en 2004, expérimenté depuis 200 [...] »
+  #4  score=0.8694  05_dossier_patient_informatise.txt  §En France
+      « Les logiciels métiers à l'hôpital, en médecine générale, chez les spécialistes, dans les MSPP, et dans les pharmacies sont encore peu interopérables.  En France, le dossier médical partagé (DMP) est le dossier patient in [...] »
+  #5  score=0.8665  03_dossier_medical_partage.txt  §Historique > Lancement
+      « Afin de mettre en œuvre le dossier médical partagé, un groupement d’intérêt public (GIP), le Groupement de préfiguration du dossier médical partagé, a été constitué en avril 2005, regroupant l’État (ministère de la Santé [...] »
+
+--- P2 (Paragraph-based) + BGE-M3 | encodage 54.8 ms, recherche 0.18 ms
+  #1  score=0.7180  03_dossier_medical_partage.txt  §Introduction
+      « Le dossier médical partagé, ou DMP, nommé avant 2015 dossier médical personnel, est un service public français lancé en 2011 permettant de créer un dossier médical en ligne, gratuit et sécurisé.  À partir de juin 2021, i [...] »
+  #2  score=0.7123  03_dossier_medical_partage.txt  §Création et accès
+      « La création d'un dossier médical partagé se fait à la demande du patient, par un médecin, ou une structure de soins. Si l'initiative vient du médecin, ou de la structure de soin, le patient doit être informé, et son cons [...] »
+  #3  score=0.6746  03_dossier_medical_partage.txt  §Historique > Lancement
+      « Afin de mettre en œuvre le dossier médical partagé, un groupement d’intérêt public (GIP), le Groupement de préfiguration du dossier médical partagé, a été constitué en avril 2005, regroupant l’État (ministère de la Santé [...] »
+  #4  score=0.6649  03_dossier_medical_partage.txt  §Controverses > Mise en œuvre du DMP
+      « La création et la mise à jour du dossier médical partagé représentent une charge de travail supplémentaire pour le médecin généraliste, notamment. Aucune rémunération particulière n'a été prévue. Ce coût caché est actuel [...] »
+  #5  score=0.6598  05_dossier_patient_informatise.txt  §En France
+      « Les logiciels métiers à l'hôpital, en médecine générale, chez les spécialistes, dans les MSPP, et dans les pharmacies sont encore peu interopérables.  En France, le dossier médical partagé (DMP) est le dossier patient in [...] »
+
+====================================================================================================
+Q2 : Quelle entreprise devait héberger les données du Health Data Hub ?
+====================================================================================================
+
+--- C3 (Character-based) + MiniLM | encodage 11.1 ms, recherche 0.12 ms
+  #1  score=0.7735  10_intelligence_artificielle_dans_la_sante.txt  §Limites, risques, gouvernance et régulation
+      « n, l'impact sur les patients et sur l'organisation des soins et l'interaction avec d'autres systèmes. La France crée le Health Data Hub afin de simplifier et encadrer l'utilisation des données de santé. Le 31 janvier 201 [...] »
+  #2  score=0.6811  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « i les plus intimes, protégées de façon absolue par le secret médical ». En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données héber [...] »
+  #3  score=0.6774  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « n générale des affaires sociales (IGAS) publie un rapport sur les données de santé, dont la recommandation préalable est d'« arbitrer la question de l’hébergement de la plateforme des données de santé (dite « Health data [...] »
+  #4  score=0.6153  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « du 8 octobre 2020, la Commission nationale de l'informatique et des libertés (CNIL) demande de cesser de confier l’hébergement des données à Microsoft et à toute société soumise au droit des États-Unis. Le même jour, le  [...] »
+  #5  score=0.6076  06_donnees_de_sante.txt  §Systèmes de gestion > Dans le monde | Systèmes de gestion > Aux États-Unis
+      « tiques pour les essais cliniques (2024), qui exigent des plans formels de gestion des données (Data Management Plans) garantissant l'intégrité, la préservation à long terme et l'accessibilité future des jeux de données f [...] »
+
+--- C3 (Character-based) + Multilingual-E5 | encodage 18.1 ms, recherche 0.15 ms
+  #1  score=0.8847  07_health_data_hub.txt  §Histoire
+      « de plusieurs procédures qui remettent en cause le niveau de sécurité des données de santé hébergées du fait que l'hébergeur est soumis à l'extraterritorialité du droit des États-Unis.  Le 1er juillet 2025 le Health Data  [...] »
+  #2  score=0.8780  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA | Transmission de données de santé abusives > Doctolib
+      « e la Commission nationale de l’informatique et des libertés (CNIL) a été retirée.  Le 20 mars 2026, le Conseil d'État français valide l’hébergement de données de santé du Health Data Hub par Microsoft, estimant le dispos [...] »
+  #3  score=0.8773  07_health_data_hub.txt  §Introduction | Histoire
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+  #4  score=0.8737  07_health_data_hub.txt  §Histoire
+      « 019, l'État français lance le Health Data Hub, ou « plateforme des données de santé », sous la forme d'un groupement d'intérêt public remplaçant l'Institut national des données de santé. Cette plateforme française a pour [...] »
+  #5  score=0.8706  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « du 8 octobre 2020, la Commission nationale de l'informatique et des libertés (CNIL) demande de cesser de confier l’hébergement des données à Microsoft et à toute société soumise au droit des États-Unis. Le même jour, le  [...] »
+
+--- C3 (Character-based) + BGE-M3 | encodage 44.8 ms, recherche 0.34 ms
+  #1  score=0.6597  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA | Transmission de données de santé abusives > Doctolib
+      « e la Commission nationale de l’informatique et des libertés (CNIL) a été retirée.  Le 20 mars 2026, le Conseil d'État français valide l’hébergement de données de santé du Health Data Hub par Microsoft, estimant le dispos [...] »
+  #2  score=0.6335  07_health_data_hub.txt  §Histoire
+      « de plusieurs procédures qui remettent en cause le niveau de sécurité des données de santé hébergées du fait que l'hébergeur est soumis à l'extraterritorialité du droit des États-Unis.  Le 1er juillet 2025 le Health Data  [...] »
+  #3  score=0.6254  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « i les plus intimes, protégées de façon absolue par le secret médical ». En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données héber [...] »
+  #4  score=0.6230  07_health_data_hub.txt  §Introduction | Histoire
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+  #5  score=0.6167  07_health_data_hub.txt  §Histoire
+      « 019, l'État français lance le Health Data Hub, ou « plateforme des données de santé », sous la forme d'un groupement d'intérêt public remplaçant l'Institut national des données de santé. Cette plateforme française a pour [...] »
+
+--- W3 (Word-based) + MiniLM | encodage 15.8 ms, recherche 0.10 ms
+  #1  score=0.7195  10_intelligence_artificielle_dans_la_sante.txt  §Limites, risques, gouvernance et régulation
+      « systèmes. La France crée le Health Data Hub afin de simplifier et encadrer l'utilisation des données de santé. Le 31 janvier 2019, le Health Data Hub lance un premier appel à projets qui donne lieu à la sélection de 10 p [...] »
+  #2  score=0.6273  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « question de l’hébergement de la plateforme des données de santé (dite « Health data hub ») » suivie de celle de « refonder le positionnement du Health data hub et renforcer le pilotage stratégique interministériel ».  En [...] »
+  #3  score=0.6083  06_donnees_de_sante.txt  §Conditions d’accès aux données personnelles de santé | Conditions de rectification ou de suppression des données personnelles de santé | Systèmes de gestion
+      « contestées ».  L’accès du patient à ses données de santé a été réaffirmé par la loi du 4 mars 2002, et repose sur l'article 40 de la loi Informatique et Libertés.  L'article 40 de la loi Informatique et Libertés permet é [...] »
+  #4  score=0.5967  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Morin-Desailly, sénatrice, dénoncent à la première ministre la partialité du rapport de la mission.  Le 21 décembre 2023, la CNIL valide la solution EMC2 proposée par le Health Data Hub autorisant l'hébergement des donné [...] »
+  #5  score=0.5821  06_donnees_de_sante.txt  §Protection et souveraineté
+      « risque de souveraineté sur ces données sensibles. En 2020, les données de santé françaises sont hébergées par Microsoft et le gouvernement français envisage de les rapatrier vers un opérateur de services français ou euro [...] »
+
+--- W3 (Word-based) + Multilingual-E5 | encodage 18.8 ms, recherche 0.13 ms
+  #1  score=0.8751  07_health_data_hub.txt  §Histoire
+      « Health Data Hub, constatant une inadéquation entre l'extraterritorialité des lois américaines et un besoin de souveraineté, lance un nouvel appel d'offres. Ce projet, estimé à 6,2 millions d'euros sur quatre ans, est ouv [...] »
+  #2  score=0.8747  07_health_data_hub.txt  §Introduction | Histoire
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+  #3  score=0.8733  07_health_data_hub.txt  §Histoire
+      « sous la forme d'un groupement d'intérêt public remplaçant l'Institut national des données de santé. Cette plateforme française a pour objectif de regrouper les données de santé existantes à des fins d'intérêt général com [...] »
+  #4  score=0.8718  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA | Transmission de données de santé abusives > Doctolib
+      « libertés (CNIL) a été retirée.  Le 20 mars 2026, le Conseil d'État français valide l’hébergement de données de santé du Health Data Hub par Microsoft, estimant le dispositif conforme au RGPD.  L’entreprise américaine IQV [...] »
+  #5  score=0.8713  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « la CNIL ».  Dans un avis du 8 octobre 2020, la Commission nationale de l'informatique et des libertés (CNIL) demande de cesser de confier l’hébergement des données à Microsoft et à toute société soumise au droit des État [...] »
+
+--- W3 (Word-based) + BGE-M3 | encodage 29.7 ms, recherche 0.16 ms
+  #1  score=0.6546  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA | Transmission de données de santé abusives > Doctolib
+      « libertés (CNIL) a été retirée.  Le 20 mars 2026, le Conseil d'État français valide l’hébergement de données de santé du Health Data Hub par Microsoft, estimant le dispositif conforme au RGPD.  L’entreprise américaine IQV [...] »
+  #2  score=0.6330  07_health_data_hub.txt  §Histoire
+      « Health Data Hub, constatant une inadéquation entre l'extraterritorialité des lois américaines et un besoin de souveraineté, lance un nouvel appel d'offres. Ce projet, estimé à 6,2 millions d'euros sur quatre ans, est ouv [...] »
+  #3  score=0.6326  06_donnees_de_sante.txt  §Protection et souveraineté
+      « risque de souveraineté sur ces données sensibles. En 2020, les données de santé françaises sont hébergées par Microsoft et le gouvernement français envisage de les rapatrier vers un opérateur de services français ou euro [...] »
+  #4  score=0.6287  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « la CNIL ».  Dans un avis du 8 octobre 2020, la Commission nationale de l'informatique et des libertés (CNIL) demande de cesser de confier l’hébergement des données à Microsoft et à toute société soumise au droit des État [...] »
+  #5  score=0.6232  07_health_data_hub.txt  §Introduction | Histoire
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+
+--- S3 (Sentence-based) + MiniLM | encodage 10.8 ms, recherche 0.07 ms
+  #1  score=0.6043  10_intelligence_artificielle_dans_la_sante.txt  §Limites, risques, gouvernance et régulation
+      « Ce guide concerne les applications disposant d'une fonction de télécommunication éventuellement liée à une intelligence artificielle et utilisés à des fins médicales par le patient. L'étude de la HAS conclut que « les mé [...] »
+  #2  score=0.5785  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA
+      « En 2020, les données de santé françaises sont hébergées par Microsoft et le gouvernement français envisage de les rapatrier vers un opérateur de services français ou européen.  En janvier 2022, le plein déploiement du pr [...] »
+  #3  score=0.5614  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Le 21 décembre 2023, la CNIL valide la solution EMC2 proposée par le Health Data Hub autorisant l'hébergement des données de santé sur Microsoft Azure en la limitant à 3 ans sur les 10 ans initialement demandés. La CNIL  [...] »
+  #4  score=0.5330  15_medecine_personnalisee.txt  §Dans le monde | Dans le monde > En France
+      « Les pays scandinaves et le Canada (avec l'Université de la Colombie-Britannique) ont récemment construit des « Population Data Centers » reliés aux systèmes d’information médico-sociaux existants, mis à disposition (à ce [...] »
+  #5  score=0.5313  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données hébergées par le Health Data Hub d'être envoyées aux États-Unis.  Par ailleur [...] »
+
+--- S3 (Sentence-based) + Multilingual-E5 | encodage 22.8 ms, recherche 0.11 ms
+  #1  score=0.8865  07_health_data_hub.txt  §Introduction | Histoire
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+  #2  score=0.8772  07_health_data_hub.txt  §Histoire
+      « Il fait l'objet de plusieurs procédures qui remettent en cause le niveau de sécurité des données de santé hébergées du fait que l'hébergeur est soumis à l'extraterritorialité du droit des États-Unis.  Le 1er juillet 2025 [...] »
+  #3  score=0.8731  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA
+      « En 2020, les données de santé françaises sont hébergées par Microsoft et le gouvernement français envisage de les rapatrier vers un opérateur de services français ou européen.  En janvier 2022, le plein déploiement du pr [...] »
+  #4  score=0.8620  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données hébergées par le Health Data Hub d'être envoyées aux États-Unis.  Par ailleur [...] »
+  #5  score=0.8578  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Le 21 décembre 2023, la CNIL valide la solution EMC2 proposée par le Health Data Hub autorisant l'hébergement des données de santé sur Microsoft Azure en la limitant à 3 ans sur les 10 ans initialement demandés. La CNIL  [...] »
+
+--- S3 (Sentence-based) + BGE-M3 | encodage 36.2 ms, recherche 0.14 ms
+  #1  score=0.6891  06_donnees_de_sante.txt  §Protection et souveraineté | Transmission de données de santé abusives > IQVIA
+      « En 2020, les données de santé françaises sont hébergées par Microsoft et le gouvernement français envisage de les rapatrier vers un opérateur de services français ou européen.  En janvier 2022, le plein déploiement du pr [...] »
+  #2  score=0.6531  07_health_data_hub.txt  §Histoire
+      « Il fait l'objet de plusieurs procédures qui remettent en cause le niveau de sécurité des données de santé hébergées du fait que l'hébergeur est soumis à l'extraterritorialité du droit des États-Unis.  Le 1er juillet 2025 [...] »
+  #3  score=0.6457  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données hébergées par le Health Data Hub d'être envoyées aux États-Unis.  Par ailleur [...] »
+  #4  score=0.6408  07_health_data_hub.txt  §Introduction | Histoire
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+  #5  score=0.6307  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Le 21 décembre 2023, la CNIL valide la solution EMC2 proposée par le Health Data Hub autorisant l'hébergement des données de santé sur Microsoft Azure en la limitant à 3 ans sur les 10 ans initialement demandés. La CNIL  [...] »
+
+--- P2 (Paragraph-based) + MiniLM | encodage 12.8 ms, recherche 0.07 ms
+  #1  score=0.6370  07_health_data_hub.txt  §Histoire
+      « En décembre 2019, l'État français lance le Health Data Hub, ou « plateforme des données de santé », sous la forme d'un groupement d'intérêt public remplaçant l'Institut national des données de santé. Cette plateforme fra [...] »
+  #2  score=0.5958  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « En mars 2026, le Conseil d'État valide la conformité du Health Data Hub géré par Microsoft avec le RGPD quand bien même le contrat est géré à l'aide de technologies étrangères. »
+  #3  score=0.5938  10_intelligence_artificielle_dans_la_sante.txt  §Limites, risques, gouvernance et régulation
+      « En 2019, en France, la Haute Autorité en Santé (HAS), publie ses recommandations sur l'évaluation et la certification des dispositifs médicaux connectés (DMC). Ce guide concerne les applications disposant d'une fonction  [...] »
+  #4  score=0.5785  03_dossier_medical_partage.txt  §Historique
+      « En 1968, il est évoqué la mise en place d'un dossier médical informatique afin de faire des économies et améliorer les diagnostics.  Le projet est lancé par la loi du 13 août 2004 relative à l'assurance maladie. »
+  #5  score=0.5775  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Le 21 décembre 2023, la CNIL valide la solution EMC2 proposée par le Health Data Hub autorisant l'hébergement des données de santé sur Microsoft Azure en la limitant à 3 ans sur les 10 ans initialement demandés. La CNIL  [...] »
+
+--- P2 (Paragraph-based) + Multilingual-E5 | encodage 21.2 ms, recherche 0.16 ms
+  #1  score=0.8826  07_health_data_hub.txt  §Introduction
+      « La Plateforme des données de santé, couramment nommée Health Data Hub, est une plateforme de données de santé française créée en décembre 2019 sous la forme d'un groupement d'intérêt public, il remplace l'Institut nation [...] »
+  #2  score=0.8801  07_health_data_hub.txt  §Histoire
+      « En décembre 2019, l'État français lance le Health Data Hub, ou « plateforme des données de santé », sous la forme d'un groupement d'intérêt public remplaçant l'Institut national des données de santé. Cette plateforme fra [...] »
+  #3  score=0.8634  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Dans un avis du 8 octobre 2020, la Commission nationale de l'informatique et des libertés (CNIL) demande de cesser de confier l’hébergement des données à Microsoft et à toute société soumise au droit des États-Unis. Le m [...] »
+  #4  score=0.8607  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données hébergées par le Health Data Hub d'être envoyées aux États-Unis.  Par ailleur [...] »
+  #5  score=0.8599  04_mon_espace_sante.txt  §Protection des données > Hébergement des données
+      « Les données sont hébergées en France par la société Atos.  Cette société est certifiée hébergeur de données de santé. »
+
+--- P2 (Paragraph-based) + BGE-M3 | encodage 30.9 ms, recherche 0.14 ms
+  #1  score=0.6522  07_health_data_hub.txt  §Histoire
+      « En décembre 2019, l'État français lance le Health Data Hub, ou « plateforme des données de santé », sous la forme d'un groupement d'intérêt public remplaçant l'Institut national des données de santé. Cette plateforme fra [...] »
+  #2  score=0.6505  06_donnees_de_sante.txt  §Protection et souveraineté
+      « Le conflit entre les règles américaines (CLOUD Act) et les règles européennes (RGPD) crée un risque de souveraineté sur ces données sensibles. En 2020, les données de santé françaises sont hébergées par Microsoft et le g [...] »
+  #3  score=0.6424  04_mon_espace_sante.txt  §Protection des données > Hébergement des données
+      « Les données sont hébergées en France par la société Atos.  Cette société est certifiée hébergeur de données de santé. »
+  #4  score=0.6381  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Dans un avis du 8 octobre 2020, la Commission nationale de l'informatique et des libertés (CNIL) demande de cesser de confier l’hébergement des données à Microsoft et à toute société soumise au droit des États-Unis. Le m [...] »
+  #5  score=0.6338  07_health_data_hub.txt  §Procédures concernant la protection des données de santé
+      « Le 21 décembre 2023, la CNIL valide la solution EMC2 proposée par le Health Data Hub autorisant l'hébergement des données de santé sur Microsoft Azure en la limitant à 3 ans sur les 10 ans initialement demandés. La CNIL  [...] »
+
+====================================================================================================
+Q3 : Quel est le premier robot chirurgical et en quelle année a-t-il été développé ?
+====================================================================================================
+
+--- C3 (Character-based) + MiniLM | encodage 11.5 ms, recherche 0.13 ms
+  #1  score=0.7104  13_robot_medical.txt  §Robots Médicaux
+      « s ont apporté de solides fondations dans le domaine.  Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique. L'équip [...] »
+  #2  score=0.6886  13_robot_medical.txt  §Limitations
+      « st limitée et certains se posent la question de la qualification des chirurgiens opérant essentiellement par robot et qui risquent alors de manquer d'expérience lorsqu'une intervention conventionnelle est requise.  La pl [...] »
+  #3  score=0.6509  13_robot_medical.txt  §Robots Médicaux
+      « 1970, la NASA explore le concept de chirurgie à distance dans le but d'opérer depuis la terre, des astronautes dans une station spatiale. Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Age [...] »
+  #4  score=0.6253  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+  #5  score=0.6234  13_robot_medical.txt  §Robots Médicaux
+      « la puissance de calcul des ordinateurs, etc. Ces progrès ont permis aux robots d’effectuer des tâches plus complexes et de mieux interagir avec leur environnement. Le coût de telles machines restait élevé et c’est à part [...] »
+
+--- C3 (Character-based) + Multilingual-E5 | encodage 17.6 ms, recherche 0.17 ms
+  #1  score=0.9126  13_robot_medical.txt  §Robots Médicaux
+      « s ont apporté de solides fondations dans le domaine.  Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique. L'équip [...] »
+  #2  score=0.8833  13_robot_medical.txt  §Robots Médicaux
+      « urgien, ainsi qu'un groupe d'étudiants en ingénierie. Le tout premier robot fut utilisé le 12 mars 1984 lors d'une opération de chirurgie orthopédique au UBC Hospital de Vancouver. Plus de 60 interventions d'arthroscopie [...] »
+  #3  score=0.8816  13_robot_medical.txt  §Robots Médicaux
+      « et le PROBOT, développé à l’Imperial College London en 1988, a permis de montrer l'efficacité de l’imagerie robotique et que la chirurgie sur des tissus fragiles est possible.  Le développement de la robotique médicale d [...] »
+  #4  score=0.8777  13_robot_medical.txt  §Robots Médicaux
+      « la puissance de calcul des ordinateurs, etc. Ces progrès ont permis aux robots d’effectuer des tâches plus complexes et de mieux interagir avec leur environnement. Le coût de telles machines restait élevé et c’est à part [...] »
+  #5  score=0.8763  13_robot_medical.txt  §Robots Médicaux
+      « 1970, la NASA explore le concept de chirurgie à distance dans le but d'opérer depuis la terre, des astronautes dans une station spatiale. Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Age [...] »
+
+--- C3 (Character-based) + BGE-M3 | encodage 30.3 ms, recherche 0.22 ms
+  #1  score=0.7114  13_robot_medical.txt  §Robots Médicaux
+      « s ont apporté de solides fondations dans le domaine.  Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique. L'équip [...] »
+  #2  score=0.6735  13_robot_medical.txt  §Robots Médicaux
+      « 1970, la NASA explore le concept de chirurgie à distance dans le but d'opérer depuis la terre, des astronautes dans une station spatiale. Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Age [...] »
+  #3  score=0.6315  13_robot_medical.txt  §Robots Médicaux
+      « urgien, ainsi qu'un groupe d'étudiants en ingénierie. Le tout premier robot fut utilisé le 12 mars 1984 lors d'une opération de chirurgie orthopédique au UBC Hospital de Vancouver. Plus de 60 interventions d'arthroscopie [...] »
+  #4  score=0.6225  13_robot_medical.txt  §Robots Médicaux
+      « la puissance de calcul des ordinateurs, etc. Ces progrès ont permis aux robots d’effectuer des tâches plus complexes et de mieux interagir avec leur environnement. Le coût de telles machines restait élevé et c’est à part [...] »
+  #5  score=0.6216  13_robot_medical.txt  §Robots Médicaux | Les robots médicaux en usages
+      « Surgical. Le ZEUS est alors abandonné au profit du Da Vinci.  En 2021, environ 6000 robots Da Vincisont en fonction et ont cumulé 8.5 millions de procédures à travers le monde.  De nombreux robots médicaux sont en usage  [...] »
+
+--- W3 (Word-based) + MiniLM | encodage 9.5 ms, recherche 0.08 ms
+  #1  score=0.7074  13_robot_medical.txt  §Robots Médicaux
+      « dans une station spatiale. Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Agency), mais pour pouvoir effectuer des traitements chirurgicaux aux blessés sur des zones de combat.  Aucun de c [...] »
+  #2  score=0.6409  13_robot_medical.txt  §Robots Médicaux
+      « restait élevé et c’est à partir des années 1990 que les robots médicaux ont commencé à être commercialisés pour des opérations chirurgicales et l’un des plus grands avancements a été le Da Vinci Surgical System. Le da Vi [...] »
+  #3  score=0.6189  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+  #4  score=0.6098  13_robot_medical.txt  §Les robots médicaux en usages | Domaines d’utilisation | Limitations
+      « cours pour l'utilisation d'exosquelettes dans la réhabilitation, mais ceux-ci n'ont pas encore atteint le stade commercial.  Chirurgie générale  Chirurgie cardiothoracique  Électrophysiologie  Gynécologie  Neurochirurgie [...] »
+  #5  score=0.6092  13_robot_medical.txt  §La confiance dans les robot médicaux
+      « chirurgiens et les robots qu’ils utilisent ainsi qu’entre le patient et les robots. Certains professionnels médicaux pensent que le manque de confiance d’une certaine partie de la population est dû au sensationnalisme.   [...] »
+
+--- W3 (Word-based) + Multilingual-E5 | encodage 19.1 ms, recherche 0.15 ms
+  #1  score=0.8981  13_robot_medical.txt  §Robots Médicaux
+      « dans une station spatiale. Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Agency), mais pour pouvoir effectuer des traitements chirurgicaux aux blessés sur des zones de combat.  Aucun de c [...] »
+  #2  score=0.8904  13_robot_medical.txt  §Robots Médicaux
+      « à l'origine de ce robot était constituée du docteur James McEwen, ingénieur biomédical, Geof Auchinleck, un étudiant diplômé en génie physique de l'UBC le docteur Brian Day, chirurgien, ainsi qu'un groupe d'étudiants en  [...] »
+  #3  score=0.8740  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+  #4  score=0.8676  13_robot_medical.txt  §Robots Médicaux
+      « 1988, a permis de montrer l'efficacité de l’imagerie robotique et que la chirurgie sur des tissus fragiles est possible.  Le développement de la robotique médicale dans les années 1980 s’est fait en partie grâce au progr [...] »
+  #5  score=0.8610  13_robot_medical.txt  §Robots Médicaux
+      « initialement produit pour General Motors par Unimation fait son apparition. Ce bras a pu être utilisé pour effectuer une biopsie sur un cerveau en étant guidé par tomographie dans la même année, procédure sensible aux im [...] »
+
+--- W3 (Word-based) + BGE-M3 | encodage 30.4 ms, recherche 0.15 ms
+  #1  score=0.6926  13_robot_medical.txt  §Robots Médicaux
+      « dans une station spatiale. Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Agency), mais pour pouvoir effectuer des traitements chirurgicaux aux blessés sur des zones de combat.  Aucun de c [...] »
+  #2  score=0.6335  13_robot_medical.txt  §Robots Médicaux
+      « à l'origine de ce robot était constituée du docteur James McEwen, ingénieur biomédical, Geof Auchinleck, un étudiant diplômé en génie physique de l'UBC le docteur Brian Day, chirurgien, ainsi qu'un groupe d'étudiants en  [...] »
+  #3  score=0.6309  13_robot_medical.txt  §Robots Médicaux
+      « restait élevé et c’est à partir des années 1990 que les robots médicaux ont commencé à être commercialisés pour des opérations chirurgicales et l’un des plus grands avancements a été le Da Vinci Surgical System. Le da Vi [...] »
+  #4  score=0.6131  13_robot_medical.txt  §Robots Médicaux | Les robots médicaux en usages
+      « Europe. En 2003, les sociétés Intuitive Surgical et Computer Motion fusionnent en gardant le nom d'Intuitive Surgical. Le ZEUS est alors abandonné au profit du Da Vinci.  En 2021, environ 6000 robots Da Vincisont en fonc [...] »
+  #5  score=0.5960  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+
+--- S3 (Sentence-based) + MiniLM | encodage 10.3 ms, recherche 0.07 ms
+  #1  score=0.7120  13_robot_medical.txt  §Robots Médicaux
+      « Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Agency), mais pour pouvoir effectuer des traitements chirurgicaux aux blessés sur des zones de combat.  Aucun de ces deux projets ne sera ent [...] »
+  #2  score=0.6344  13_robot_medical.txt  §Robots Médicaux
+      « Le coût de telles machines restait élevé et c’est à partir des années 1990 que les robots médicaux ont commencé à être commercialisés pour des opérations chirurgicales et l’un des plus grands avancements a été le Da Vinc [...] »
+  #3  score=0.6114  13_robot_medical.txt  §Domaines d’utilisation | Limitations
+      « Urologie  L’équipement actuel est très coûteux. De ce fait, la robotique médicale est très peu utilisée. L'évaluation de l'intérêt d'une chirurgie robotisée pour le patient, par rapport à une chirurgie conventionnelle, e [...] »
+  #4  score=0.6034  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+  #5  score=0.5867  13_robot_medical.txt  §Enseignement | La confiance dans les robot médicaux
+      « Cet outil offre donc des facilités d’enseignement par rapport à l’observation conventionnelle d’une opération chirurgicale.  Certaines études soulignent également que l’apprentissage des manœuvres chirurgicales est facil [...] »
+
+--- S3 (Sentence-based) + Multilingual-E5 | encodage 15.5 ms, recherche 0.10 ms
+  #1  score=0.8979  13_robot_medical.txt  §Robots Médicaux
+      « Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Agency), mais pour pouvoir effectuer des traitements chirurgicaux aux blessés sur des zones de combat.  Aucun de ces deux projets ne sera ent [...] »
+  #2  score=0.8838  13_robot_medical.txt  §Robots Médicaux
+      « Lorsque l’homme vieillit, sa prostate peut s’élargir ce qui peut gêner la circulation de l’urine. Les opérations de résection de la prostate sont longues et demandent beaucoup de mouvements répétés et le PROBOT, développ [...] »
+  #3  score=0.8836  13_robot_medical.txt  §Robots Médicaux
+      « Le tout premier robot fut utilisé le 12 mars 1984 lors d'une opération de chirurgie orthopédique au UBC Hospital de Vancouver. Plus de 60 interventions d'arthroscopie furent réalisées la première année.  En 1985, le PUMA [...] »
+  #4  score=0.8734  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+  #5  score=0.8624  13_robot_medical.txt  §Robots Médicaux
+      « Le coût de telles machines restait élevé et c’est à partir des années 1990 que les robots médicaux ont commencé à être commercialisés pour des opérations chirurgicales et l’un des plus grands avancements a été le Da Vinc [...] »
+
+--- S3 (Sentence-based) + BGE-M3 | encodage 27.1 ms, recherche 0.15 ms
+  #1  score=0.7136  13_robot_medical.txt  §Robots Médicaux
+      « Un intérêt similaire est porté par le DARPA (Defense Advanced Research Project Agency), mais pour pouvoir effectuer des traitements chirurgicaux aux blessés sur des zones de combat.  Aucun de ces deux projets ne sera ent [...] »
+  #2  score=0.6417  13_robot_medical.txt  §Robots Médicaux
+      « Le tout premier robot fut utilisé le 12 mars 1984 lors d'une opération de chirurgie orthopédique au UBC Hospital de Vancouver. Plus de 60 interventions d'arthroscopie furent réalisées la première année.  En 1985, le PUMA [...] »
+  #3  score=0.6348  13_robot_medical.txt  §Robots Médicaux
+      « Le coût de telles machines restait élevé et c’est à partir des années 1990 que les robots médicaux ont commencé à être commercialisés pour des opérations chirurgicales et l’un des plus grands avancements a été le Da Vinc [...] »
+  #4  score=0.6033  13_robot_medical.txt  §Robots Médicaux
+      « Lorsque l’homme vieillit, sa prostate peut s’élargir ce qui peut gêner la circulation de l’urine. Les opérations de résection de la prostate sont longues et demandent beaucoup de mouvements répétés et le PROBOT, développ [...] »
+  #5  score=0.6022  13_robot_medical.txt  §Introduction | Robots Médicaux
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+
+--- P2 (Paragraph-based) + MiniLM | encodage 10.4 ms, recherche 0.07 ms
+  #1  score=0.6537  13_robot_medical.txt  §Limitations
+      « L’équipement actuel est très coûteux. De ce fait, la robotique médicale est très peu utilisée. L'évaluation de l'intérêt d'une chirurgie robotisée pour le patient, par rapport à une chirurgie conventionnelle, est limitée [...] »
+  #2  score=0.6384  13_robot_medical.txt  §Robots Médicaux
+      « Le développement de la robotique médicale dans les années 1980 s’est fait en partie grâce au progrès des différents secteurs qui s’y rattachent, notamment l’apparition de nouveaux capteurs électroniques, l’augmentation d [...] »
+  #3  score=0.5984  13_robot_medical.txt  §Robots Médicaux
+      « Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique. L'équipe à l'origine de ce robot était constituée du docteur  [...] »
+  #4  score=0.5957  13_robot_medical.txt  §Les robots médicaux en usages
+      « D'une part, les robots interventionnels, utilisés en chirurgie. Le robot le plus utilisé aujourd'hui dans ce secteur est le robot Da Vinci. Il est utilisé, principalement aux États-Unis et en Europe, pour diverses opérat [...] »
+  #5  score=0.5941  13_robot_medical.txt  §Introduction
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+
+--- P2 (Paragraph-based) + Multilingual-E5 | encodage 15.2 ms, recherche 0.14 ms
+  #1  score=0.9082  13_robot_medical.txt  §Robots Médicaux
+      « Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique. L'équipe à l'origine de ce robot était constituée du docteur  [...] »
+  #2  score=0.8778  13_robot_medical.txt  §Robots Médicaux
+      « Le développement de la robotique médicale dans les années 1980 s’est fait en partie grâce au progrès des différents secteurs qui s’y rattachent, notamment l’apparition de nouveaux capteurs électroniques, l’augmentation d [...] »
+  #3  score=0.8590  13_robot_medical.txt  §Les robots médicaux en usages
+      « D'une part, les robots interventionnels, utilisés en chirurgie. Le robot le plus utilisé aujourd'hui dans ce secteur est le robot Da Vinci. Il est utilisé, principalement aux États-Unis et en Europe, pour diverses opérat [...] »
+  #4  score=0.8552  13_robot_medical.txt  §Limitations
+      « L’équipement actuel est très coûteux. De ce fait, la robotique médicale est très peu utilisée. L'évaluation de l'intérêt d'une chirurgie robotisée pour le patient, par rapport à une chirurgie conventionnelle, est limitée [...] »
+  #5  score=0.8533  13_robot_medical.txt  §Introduction
+      « Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice. Il fait p [...] »
+
+--- P2 (Paragraph-based) + BGE-M3 | encodage 29.2 ms, recherche 0.15 ms
+  #1  score=0.7331  13_robot_medical.txt  §Robots Médicaux
+      « Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique. L'équipe à l'origine de ce robot était constituée du docteur  [...] »
+  #2  score=0.6326  13_robot_medical.txt  §Robots Médicaux
+      « Le développement de la robotique médicale dans les années 1980 s’est fait en partie grâce au progrès des différents secteurs qui s’y rattachent, notamment l’apparition de nouveaux capteurs électroniques, l’augmentation d [...] »
+  #3  score=0.5680  13_robot_medical.txt  §Les robots médicaux en usages
+      « D'une part, les robots interventionnels, utilisés en chirurgie. Le robot le plus utilisé aujourd'hui dans ce secteur est le robot Da Vinci. Il est utilisé, principalement aux États-Unis et en Europe, pour diverses opérat [...] »
+  #4  score=0.5653  13_robot_medical.txt  §Robots Médicaux
+      « La société Computer Motion est pionnière dans le domaine des robots médicaux, avec l'AESOP, utilisé au Canada, puis le ZEUS, utilisé en Europe. En 2003, les sociétés Intuitive Surgical et Computer Motion fusionnent en ga [...] »
+  #5  score=0.5267  13_robot_medical.txt  §Limitations
+      « L’équipement actuel est très coûteux. De ce fait, la robotique médicale est très peu utilisée. L'évaluation de l'intérêt d'une chirurgie robotisée pour le patient, par rapport à une chirurgie conventionnelle, est limitée [...] »

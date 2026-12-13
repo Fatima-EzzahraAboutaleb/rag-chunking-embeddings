@@ -1,16 +1,16 @@
 ﻿config,technique,parametres,nb_chunks,car_moy,car_min,car_max,mots_moy,mots_min,mots_max,%_mot_coupe,%_fin_phrase,%_multi_sections,car_total
-C1,Character-based,"size=200, overlap=0",1263,198.2,21,200,30.9,3,42,87.3,2.8,14.8,250326
-C2,Character-based,"size=500, overlap=0",510,491.3,19,500,75.5,3,94,84.7,4.1,33.1,250573
-C3,Character-based,"size=500, overlap=100",632,493.7,103,500,75.8,14,94,83.4,4.0,33.7,312005
-C4,Character-based,"size=1000, overlap=200",319,975.0,221,1000,149.1,35,175,85.6,5.6,58.0,311030
-W1,Word-based,"size=50, overlap=0",774,322.9,9,411,49.3,1,50,0.0,6.1,23.8,249954
-W2,Word-based,"size=100, overlap=0",389,643.6,11,789,98.1,1,100,0.0,8.5,41.6,250341
-W3,Word-based,"size=100, overlap=20",481,647.4,149,779,98.7,23,100,0.0,7.7,42.6,311410
-W4,Word-based,"size=200, overlap=40",240,1287.0,431,1515,196.2,71,200,0.0,12.5,66.7,308876
-S1,Sentence-based,"n_sentences=3, overlap=0",484,516.6,36,1637,78.9,3,233,0.0,97.9,24.2,250012
-S2,Sentence-based,"n_sentences=5, overlap=0",292,857.2,69,2311,130.7,5,337,0.0,97.6,46.6,250309
-S3,Sentence-based,"n_sentences=5, overlap=1",358,867.6,69,2276,132.3,5,355,0.0,98.6,46.6,310586
-S4,Sentence-based,"n_sentences=8, overlap=2",238,1380.3,260,3258,210.5,43,486,0.0,97.1,67.2,328522
-P1,Paragraph-based,max_chars=500,722,345.6,13,500,52.9,2,91,0.0,95.3,0.0,249532
-P2,Paragraph-based,max_chars=1000,397,629.7,71,997,96.2,9,169,0.0,98.5,0.0,249987
-P3,Paragraph-based,max_chars=1500,299,836.7,84,1499,127.7,9,247,0.0,98.7,0.0,250161
+C1,Character-based,"size=200, overlap=0",1262,198.3,21,200,30.9,3,42,87.2,2.8,14.7,250196
+C2,Character-based,"size=500, overlap=0",510,491.1,19,500,75.5,3,94,84.7,4.1,32.9,250443
+C3,Character-based,"size=500, overlap=100",632,493.5,103,500,75.8,14,94,83.4,4.0,33.5,311875
+C4,Character-based,"size=1000, overlap=200",319,974.6,221,1000,149.0,35,175,85.6,5.6,57.7,310900
+W1,Word-based,"size=50, overlap=0",773,323.2,11,411,49.4,1,50,0.0,6.1,23.7,249825
+W2,Word-based,"size=100, overlap=0",389,643.2,11,789,98.1,1,100,0.0,8.5,41.4,250211
+W3,Word-based,"size=100, overlap=20",481,647.2,149,779,98.6,23,100,0.0,7.7,42.4,311280
+W4,Word-based,"size=200, overlap=40",240,1286.4,301,1515,196.1,50,200,0.0,12.5,66.2,308746
+S1,Sentence-based,"n_sentences=3, overlap=0",483,517.4,36,1637,79.0,3,233,0.0,97.9,24.2,249884
+S2,Sentence-based,"n_sentences=5, overlap=0",292,856.8,69,2311,130.7,5,337,0.0,97.6,46.2,250179
+S3,Sentence-based,"n_sentences=5, overlap=1",358,867.2,69,2276,132.3,5,355,0.0,98.6,46.4,310456
+S4,Sentence-based,"n_sentences=8, overlap=2",238,1379.8,260,3258,210.4,43,486,0.0,97.1,66.8,328392
+P1,Paragraph-based,max_chars=500,721,345.9,13,500,52.9,2,91,0.0,95.3,0.0,249404
+P2,Paragraph-based,max_chars=1000,396,631.0,71,997,96.3,9,169,0.0,98.5,0.0,249859
+P3,Paragraph-based,max_chars=1500,298,839.0,84,1499,128.0,9,247,0.0,98.7,0.0,250033
