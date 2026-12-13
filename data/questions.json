@@ -1,0 +1,206 @@
+{
+  "description": "Jeu de 20 questions de référence (Exercice 5.3). Chaque question liste des références : une référence = une information nécessaire à la réponse, localisée dans un document source par une ou plusieurs phrases exactes du corpus (variantes équivalentes, il suffit d'en retrouver une). Les références ne dépendent d'aucun découpage.",
+  "questions": [
+    {
+      "id": "Q01", "categorie": "definition",
+      "question": "Qu'est-ce que la télémédecine ?",
+      "reponse_attendue": "Une pratique médicale à distance utilisant les télécommunications et les technologies de l'information et de la communication.",
+      "references": [
+        {"source": "02_telemedecine.txt", "evidence": [
+          "La télémédecine regroupe les pratiques médicales rendues possibles ou facilitées par les télécommunications et les technologies numériques.",
+          "elle est « une forme de pratique médicale à distance utilisant les technologies de l’information et de la communication »"]}
+      ]
+    },
+    {
+      "id": "Q02", "categorie": "definition",
+      "question": "Que désigne le terme mHealth ?",
+      "reponse_attendue": "La santé mobile : la pratique de la médecine et de la santé publique à l'aide d'appareils mobiles.",
+      "references": [
+        {"source": "11_mhealth.txt", "evidence": [
+          "La mHealth (également appelée m-health ou mhealth) est l'abréviation et l'anglicisme de santé mobile, un terme utilisé pour désigner la pratique de la médecine et de la santé publique à l'aide d'appareils mobiles."]}
+      ]
+    },
+    {
+      "id": "Q03", "categorie": "definition",
+      "question": "Qu'est-ce que le quantified self ?",
+      "reponse_attendue": "Une pratique (automesure connectée) regroupant outils, principes et méthodes permettant à chacun de mesurer, analyser et partager ses données personnelles.",
+      "references": [
+        {"source": "12_quantified_self.txt", "evidence": [
+          "Le quantified self, aussi appelé automesure connectée, quantification de soi, mesure de soi ou personal analytics, est une pratique née aux États-Unis qui regroupe les outils, les principes et les méthodes permettant à chacun de mesurer ses données personnelles, de les analyser et de les partager."]}
+      ]
+    },
+    {
+      "id": "Q04", "categorie": "definition",
+      "question": "Qu'est-ce que FHIR ?",
+      "reponse_attendue": "Fast Healthcare Interoperability Resources : un standard décrivant des formats de données (ressources) et une API pour l'échange d'informations médicales.",
+      "references": [
+        {"source": "16_fast_healthcare_interoperability_resources.txt", "evidence": [
+          "Fast Healthcare Interoperability Resources (FHIR, prononcé f[a]ieure) est un standard décrivant des formats de données et des éléments (appelés « Ressource ») ainsi qu'une interface de programmation applicative (API) pour les échanges des informations médicales."]}
+      ]
+    },
+    {
+      "id": "Q05", "categorie": "definition",
+      "question": "Qu'est-ce qu'un robot médical ?",
+      "reponse_attendue": "Un système robotique utilisé pour une application thérapeutique (chirurgie robotique, réhabilitation neuromotrice).",
+      "references": [
+        {"source": "13_robot_medical.txt", "evidence": [
+          "Un robot médical est un système robotique utilisé dans le cadre d'une application thérapeutique, par exemple lors d'une chirurgie (chirurgie robotique) ou au cours d'un programme de réhabilitation neuromotrice."]}
+      ]
+    },
+    {
+      "id": "Q06", "categorie": "mecanisme",
+      "question": "Comment fonctionne l'imagerie par résonance magnétique ?",
+      "reponse_attendue": "Elle utilise l'effet d'un champ magnétique intense sur le spin des protons ; procédé tomographique donnant des coupes virtuelles selon trois plans.",
+      "references": [
+        {"source": "14_imagerie_medicale.txt", "evidence": [
+          "Imagerie par résonance magnétique (IRM), utilisant l'effet d'un champ magnétique intense sur le spin des protons. C'est un procédé tomographique, permettant d'obtenir des « coupes virtuelles » du corps suivant trois plans de l'espace (coupe sagittale, coupe coronale et coupe axiale)."]}
+      ]
+    },
+    {
+      "id": "Q07", "categorie": "mecanisme",
+      "question": "Comment se déroule la procédure de certification d'un hébergeur de données de santé ?",
+      "reponse_attendue": "Dépôt du dossier auprès d'un organisme accrédité (COFRAC), puis double audit : documentaire puis sur site ; trois mois pour corriger les non-conformités.",
+      "references": [
+        {"source": "08_certification_des_hebergeurs_de_donnees_de_sante.txt", "evidence": [
+          "Après le dépôt du dossier auprès d'un organisme accrédité (COFRAC ou équivalent), un double audit est réalisé. Un premier audit documentaire, suivi d'un audit sur site."]}
+      ]
+    },
+    {
+      "id": "Q08", "categorie": "mecanisme",
+      "question": "Comment l'accès du patient à son dossier médical partagé est-il sécurisé ?",
+      "reponse_attendue": "Par le couple identifiant INS / mot de passe via une liaison HTTPS, complété d'un code à usage unique (OTP) de 6 chiffres.",
+      "references": [
+        {"source": "03_dossier_medical_partage.txt", "evidence": [
+          "Dès lors, pour le patient, la sécurité d'accès au DMP repose sur le couple « identifiant (INS) - mot de passe », via une liaison Internet protégée (HTTPS), auquel s'ajoute un code de 6 chiffres du type OTP (one time password)."]}
+      ]
+    },
+    {
+      "id": "Q09", "categorie": "mecanisme",
+      "question": "Comment un compte Mon espace santé est-il créé et comment peut-on s'y opposer ?",
+      "reponse_attendue": "Création automatique annoncée par courrier électronique ou postal ; l'usager dispose de six semaines pour s'y opposer, et peut ensuite supprimer le compte à tout moment.",
+      "references": [
+        {"source": "04_mon_espace_sante.txt", "evidence": [
+          "Un courrier électronique ou postal annonce la création de l’espace santé d’un individu, qui a six semaines pour s’y opposer s’il le souhaite.",
+          "les personnes qui ne souhaitent pas l'ouverture automatique de leur profil ont un délai de six semaines, après envoi du courrier postal ou électronique, pour s’y opposer en ligne."]},
+        {"source": "04_mon_espace_sante.txt", "evidence": [
+          "Sans action de refus individuel, le compte « Mon espace santé » reste ouvert et les professionnels de santé peuvent l'alimenter. Après la création de son compte, il reste néanmoins possible de le supprimer à tout moment."]}
+      ]
+    },
+    {
+      "id": "Q10", "categorie": "mecanisme",
+      "question": "En quoi consiste la télésurveillance médicale ?",
+      "reponse_attendue": "Un professionnel médical interprète à distance les données de suivi d'un patient et peut prendre des décisions de prise en charge.",
+      "references": [
+        {"source": "02_telemedecine.txt", "evidence": [
+          "la télésurveillance médicale : a pour objet de permettre à un professionnel médical d'interpréter à distance les données nécessaires au suivi médical d'un patient et, le cas échéant, de prendre des décisions relatives à la prise en charge de ce patient."]}
+      ]
+    },
+    {
+      "id": "Q11", "categorie": "information_precise",
+      "question": "Quelle société héberge les données de Mon espace santé ?",
+      "reponse_attendue": "La société Atos, en France (certifiée hébergeur de données de santé).",
+      "references": [
+        {"source": "04_mon_espace_sante.txt", "evidence": [
+          "Les données sont hébergées en France par la société Atos."]}
+      ]
+    },
+    {
+      "id": "Q12", "categorie": "information_precise",
+      "question": "Quand et par qui le mouvement quantified self a-t-il été lancé ?",
+      "reponse_attendue": "En 2007 en Californie, par Gary Wolf et Kevin Kelly, éditeurs du magazine Wired.",
+      "references": [
+        {"source": "12_quantified_self.txt", "evidence": [
+          "Le mouvement a été lancé en 2007 en Californie par deux éditeurs du magazine Wired, Gary Wolf et Kevin Kelly"]}
+      ]
+    },
+    {
+      "id": "Q13", "categorie": "information_precise",
+      "question": "Pour combien de temps le certificat HDS est-il délivré ?",
+      "reponse_attendue": "Pour 3 ans, avec un audit de surveillance chaque année.",
+      "references": [
+        {"source": "08_certification_des_hebergeurs_de_donnees_de_sante.txt", "evidence": [
+          "Le certificat est délivré pour une durée de 3 ans et chaque année un audit de surveillance est réalisé."]}
+      ]
+    },
+    {
+      "id": "Q14", "categorie": "information_precise",
+      "question": "Quel a été le premier robot chirurgical et quand a-t-il été utilisé pour la première fois ?",
+      "reponse_attendue": "L'Arthrobot, développé en 1983, utilisé pour la première fois à Vancouver le 12 mars 1984.",
+      "references": [
+        {"source": "13_robot_medical.txt", "evidence": [
+          "Le premier robot chirurgical est le Arthrobot, développé en 1983 et utilisé pour la première fois à Vancouver le 12 mars 1984 pour une opération orthopédique."]}
+      ]
+    },
+    {
+      "id": "Q15", "categorie": "information_precise",
+      "question": "Quelle entreprise a été sélectionnée en 2026 pour héberger la Plateforme des données de santé à la place de Microsoft Azure ?",
+      "reponse_attendue": "L'entreprise française Scaleway (annonce d'avril 2026).",
+      "references": [
+        {"source": "07_health_data_hub.txt", "evidence": [
+          "En avril 2026, la Plateforme des données de santé annonce la sélection de l’entreprise française Scaleway pour l’hébergement de sa plateforme technologique, en remplacement de Microsoft Azure."]}
+      ]
+    },
+    {
+      "id": "Q16", "categorie": "multi_documents",
+      "question": "Quel est le lien entre le dossier médical partagé et Mon espace santé ?",
+      "reponse_attendue": "Le DMP (créé en 2011) est intégré à Mon espace santé depuis 2021-2022 ; les usagers qui avaient un DMP y retrouvent leurs données.",
+      "references": [
+        {"source": "03_dossier_medical_partage.txt", "evidence": [
+          "Tous les usagers qui disposaient d'un DMP avant le 1er juillet 2021 retrouvent leurs données de santé à l'activation de leur MES."]},
+        {"source": "04_mon_espace_sante.txt", "evidence": [
+          "Il comprend un dossier médical partagé (version rénovée du carnet de santé en ligne créé en 2011), désormais accompagné d'une messagerie sécurisée et d'un agenda santé pour maîtriser ses rendez-vous médicaux.",
+          "À partir de janvier 2022, le dossier médical est intégré à « Mon espace santé »."]},
+        {"source": "05_dossier_patient_informatise.txt", "evidence": [
+          "Il est intégré à partir de 2021 au nouveau service Mon espace santé, accessible avec l'appli sur les téléphones pour centraliser les échanges."]}
+      ]
+    },
+    {
+      "id": "Q17", "categorie": "multi_documents",
+      "question": "Quel est le lien entre HL7 et FHIR ?",
+      "reponse_attendue": "HL7 est une organisation qui définit des standards d'échange de données de santé ; FHIR est un standard développé par HL7, construit sur ses versions précédentes (v2, v3).",
+      "references": [
+        {"source": "17_health_level_7.txt", "evidence": [
+          "Health Level 7 (HL7) est une organisation qui définit un ensemble - auquel elle donne son nom - de spécifications techniques pour les échanges informatisés de données cliniques, financières et administratives entre systèmes d'information hospitaliers (SIH)."]},
+        {"source": "16_fast_healthcare_interoperability_resources.txt", "evidence": [
+          "Le standard a été développé par Health Level Seven International (HL7), organisation à but non lucratif dédiée au développement de l'interopérabilité des données de santé et la standardisation du protocole d'échanges médicaux.",
+          "FHIR a été construit sur les modèles précédents de format de données standards issu du HL7, comme le HL7 v2.x (largement utilisé dans les progiciels SIH), ainsi que la version 3.x."]}
+      ]
+    },
+    {
+      "id": "Q18", "categorie": "multi_documents",
+      "question": "Pourquoi l'hébergement des données de santé françaises par Microsoft pose-t-il un problème de souveraineté ?",
+      "reponse_attendue": "Microsoft est soumise à l'extraterritorialité du droit américain (loi FISA, CLOUD Act), en conflit avec le RGPD : risque de transfert des données vers les États-Unis.",
+      "references": [
+        {"source": "07_health_data_hub.txt", "evidence": [
+          "En effet, la loi FISA soumet l'entreprise Microsoft à l'extraterritorialité du droit des États-Unis, et fait donc courir le risque aux données hébergées par le Health Data Hub d'être envoyées aux États-Unis."]},
+        {"source": "06_donnees_de_sante.txt", "evidence": [
+          "Le conflit entre les règles américaines (CLOUD Act) et les règles européennes (RGPD) crée un risque de souveraineté sur ces données sensibles."]}
+      ]
+    },
+    {
+      "id": "Q19", "categorie": "multi_documents",
+      "question": "Quelles cartes à puce sécurisent l'accès au DMP, et à quoi sert la carte Vitale ?",
+      "reponse_attendue": "La carte Vitale et la carte de professionnel de santé ; la carte Vitale est la carte d'assurance maladie qui justifie les droits du titulaire à la couverture de ses dépenses de santé.",
+      "references": [
+        {"source": "03_dossier_medical_partage.txt", "evidence": [
+          "La sécurité d'accès est assurée par la carte Vitale et par la carte professionnelle de santé."]},
+        {"source": "09_carte_vitale.txt", "evidence": [
+          "La carte Vitale est la carte d'assurance maladie de l'assurance maladie en France."]}
+      ]
+    },
+    {
+      "id": "Q20", "categorie": "multi_documents",
+      "question": "Quelles sont les composantes de l'e-santé et comment la télémédecine et la santé mobile s'y rattachent-elles ?",
+      "reponse_attendue": "L'e-santé regroupe télésanté, télémédecine, m-santé et robotique ; la télémédecine en est une composante majeure et la mHealth un sous-segment.",
+      "references": [
+        {"source": "01_e_sante.txt", "evidence": [
+          "Le terme e-santé regroupe ainsi un ensemble de techniques comme : la télésanté, la télémédecine, la m-santé (ensemble des objets connectés et des applications mobiles) et la robotique.",
+          "Le terme e-santé regroupe ainsi un ensemble de techniques de pointe que le Conseil National de l'ordre des médecins en France divise en plusieurs catégories: la télé santé, la télémédecine, la m-santé (m pour « mobile », comprend l'ensemble des objets connectés et des applications mobiles) et la robotique."]},
+        {"source": "02_telemedecine.txt", "evidence": [
+          "C'est une des composantes majeures de l'e-santé."]},
+        {"source": "11_mhealth.txt", "evidence": [
+          "Le domaine de la mHealth est apparu comme un sous-segment de la E-santé"]}
+      ]
+    }
+  ]
+}

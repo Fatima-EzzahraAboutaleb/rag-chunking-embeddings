@@ -1,0 +1,21 @@
+﻿id,categorie,question,nb_references,nb_documents,documents
+Q01,Définition,Qu'est-ce que la télémédecine ?,1,1,02_telemedecine
+Q02,Définition,Que désigne le terme mHealth ?,1,1,11_mhealth
+Q03,Définition,Qu'est-ce que le quantified self ?,1,1,12_quantified_self
+Q04,Définition,Qu'est-ce que FHIR ?,1,1,16_fast_healthcare_interoperability_resources
+Q05,Définition,Qu'est-ce qu'un robot médical ?,1,1,13_robot_medical
+Q06,Mécanisme / fonctionnement,Comment fonctionne l'imagerie par résonance magnétique ?,1,1,14_imagerie_medicale
+Q07,Mécanisme / fonctionnement,Comment se déroule la procédure de certification d'un hébergeur de données de santé ?,1,1,08_certification_des_hebergeurs_de_donnees_de_sante
+Q08,Mécanisme / fonctionnement,Comment l'accès du patient à son dossier médical partagé est-il sécurisé ?,1,1,03_dossier_medical_partage
+Q09,Mécanisme / fonctionnement,Comment un compte Mon espace santé est-il créé et comment peut-on s'y opposer ?,2,1,04_mon_espace_sante
+Q10,Mécanisme / fonctionnement,En quoi consiste la télésurveillance médicale ?,1,1,02_telemedecine
+Q11,Information précise,Quelle société héberge les données de Mon espace santé ?,1,1,04_mon_espace_sante
+Q12,Information précise,Quand et par qui le mouvement quantified self a-t-il été lancé ?,1,1,12_quantified_self
+Q13,Information précise,Pour combien de temps le certificat HDS est-il délivré ?,1,1,08_certification_des_hebergeurs_de_donnees_de_sante
+Q14,Information précise,Quel a été le premier robot chirurgical et quand a-t-il été utilisé pour la première fois ?,1,1,13_robot_medical
+Q15,Information précise,Quelle entreprise a été sélectionnée en 2026 pour héberger la Plateforme des données de santé à la place de Microsoft Azure ?,1,1,07_health_data_hub
+Q16,Combinaison de plusieurs documents,Quel est le lien entre le dossier médical partagé et Mon espace santé ?,3,3,03_dossier_medical_partage ; 04_mon_espace_sante ; 05_dossier_patient_informatise
+Q17,Combinaison de plusieurs documents,Quel est le lien entre HL7 et FHIR ?,2,2,16_fast_healthcare_interoperability_resources ; 17_health_level_7
+Q18,Combinaison de plusieurs documents,Pourquoi l'hébergement des données de santé françaises par Microsoft pose-t-il un problème de souveraineté ?,2,2,06_donnees_de_sante ; 07_health_data_hub
+Q19,Combinaison de plusieurs documents,"Quelles cartes à puce sécurisent l'accès au DMP, et à quoi sert la carte Vitale ?",2,2,03_dossier_medical_partage ; 09_carte_vitale
+Q20,Combinaison de plusieurs documents,Quelles sont les composantes de l'e-santé et comment la télémédecine et la santé mobile s'y rattachent-elles ?,3,3,01_e_sante ; 02_telemedecine ; 11_mhealth
