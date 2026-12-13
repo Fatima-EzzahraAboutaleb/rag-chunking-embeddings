@@ -1,0 +1,5 @@
+﻿modele,"cos(A,B)","cos(A,C)","cos(B,C)",ecart
+MiniLM,0.5786,0.2655,0.2142,0.3131
+Multilingual-E5 (query:),0.9471,0.8026,0.8026,0.1446
+Multilingual-E5 (sans préfixe),0.9316,0.7837,0.7788,0.1479
+BGE-M3,0.8155,0.4217,0.3605,0.3938

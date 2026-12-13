@@ -12,7 +12,7 @@ Licence CC BY-SA 4.0. Les URL et révisions sont listées dans [`data/sources.cs
 ## Pipeline
 1. Corpus : chargement et nettoyage (`src/loader.py`)
 2. Chunking : 4 stratégies (caractères, mots, phrases, paragraphes) : `src/chunking.py`, analyse dans [`results/analyse_chunking.md`](results/analyse_chunking.md)
-3. Embedding : 3 modèles (MiniLM, Multilingual-E5, BGE-M3)
+3. Embedding : 3 modèles (MiniLM, Multilingual-E5, BGE-M3) : `src/embeddings.py`, analyse dans [`results/analyse_embeddings.md`](results/analyse_embeddings.md)
 4. Indexation FAISS (`IndexFlatIP`, vecteurs normalisés)
 5. Recherche Top-K, puis évaluation (Precision@5, Recall@5, MRR)
 6. Génération de réponses avec un LLM (Top-3)
@@ -31,6 +31,7 @@ python src/check_env.py
 python src/download_corpus.py   # télécharge le corpus (déjà inclus dans le dépôt)
 python src/loader.py            # nettoie, inspecte, écrit data/corpus_clean.jsonl
 python src/chunking.py          # 15 configurations de chunking : statistiques, exemples, figure
+python src/embeddings.py        # 3 modèles x 15 configurations + similarité A/B/C (cache/emb/)
 ```
 
 ## Structure
