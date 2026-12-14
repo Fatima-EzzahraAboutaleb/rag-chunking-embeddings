@@ -1,0 +1,1067 @@
+% =====================================================================
+%  Compte rendu - TP-Projet RAG : chunking et embeddings
+%  Compilateur Overleaf : pdfLaTeX
+%  Dossiers attendus : logos/ (logo_uca.png, logo_semlalia.png),
+%                      captures/ (captures d'écran), figures/ (graphiques)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------- couleurs
+\definecolor{bleu}{HTML}{1F3864}
+\definecolor{bleuclair}{HTML}{EAF0F8}
+\definecolor{gris}{HTML}{5A5A5A}
+\definecolor{fondcode}{HTML}{F6F8FA}
+
+% ------------------------------------------------------------- mise en forme
+\titleformat{\section}{\Large\bfseries\color{bleu}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{bleu}}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\captionsetup{font=small,labelfont={bf,color=bleu}}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}TP-Projet RAG -- Chunking et embeddings}
+\fancyhead[R]{\small\color{gris}Master ISI -- M2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% listings : accents français en pdfLaTeX
+\lstset{
+  basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{fondcode},
+  frame=single, rulecolor=\color{gray!40}, breaklines=true, columns=fullflexible,
+  keywordstyle=\color{bleu}\bfseries, commentstyle=\color{gris}\itshape,
+  stringstyle=\color{teal!70!black}, showstringspaces=false, xleftmargin=4pt, xrightmargin=4pt,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+           {ù}{{\`u}}1 {û}{{\^u}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {É}{{\'E}}1 {À}{{\`A}}1
+           {«}{{\guillemotleft}}1 {»}{{\guillemotright}}1 {’}{{'}}1 {—}{{--}}1 {≥}{{$\geq$}}1
+}
+
+% capture d'écran : affiche l'image si elle existe, sinon un cadre « à insérer »
+\newcommand{\capture}[3][0.95\linewidth]{%
+  \IfFileExists{captures/#2.png}%
+    {\includegraphics[width=#1]{captures/#2.png}}%
+    {\fcolorbox{gray}{bleuclair}{\parbox{0.9\linewidth}{\centering\vspace{1.2em}%
+      \textbf{Capture à insérer :} \texttt{captures/#2.png}\\[0.3em]
+      \small Commande : \texttt{#3}\vspace{1.2em}}}}}
+
+\newcommand{\logo}[2]{%
+  \IfFileExists{logos/#1}{\includegraphics[height=#2]{logos/#1}}%
+    {\fcolorbox{gray}{white}{\parbox[c][#2][c]{2.4cm}{\centering\tiny logos/#1}}}}
+
+% =====================================================================
+\begin{document}
+
+% ------------------------------------------------------------- page de garde
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{minipage}[c]{0.22\linewidth}\centering\logo{logo_uca.png}{2.4cm}\end{minipage}%
+\begin{minipage}[c]{0.56\linewidth}\centering
+  {\large\bfseries\color{bleu} Université Cadi Ayyad}\\[2pt]
+  {\bfseries Faculté des Sciences Semlalia}\\
+  {\bfseries Marrakech}\\[2pt]
+  {\bfseries Département d'Informatique}
+\end{minipage}%
+\begin{minipage}[c]{0.22\linewidth}\centering\logo{logo_semlalia.png}{1.4cm}\end{minipage}
+
+\vspace{0.6cm}
+{\color{bleu}\rule{\linewidth}{0.8pt}}
+
+\vspace{2.2cm}
+\begin{center}
+  {\large\textsc{Rapport de projet}}\\[0.5cm]
+  {\bfseries Module : TP-Projet RAG -- Retrieval-Augmented Generation}
+\end{center}
+
+\vspace{0.5cm}
+{\color{bleu}\rule{\linewidth}{0.8pt}}
+
+\vspace{0.4cm}
+\begin{center}
+  {\fontsize{24}{30}\selectfont\bfseries\color{bleu} Chunking et embeddings\\[4pt] dans un système RAG}\\[0.7cm]
+  {\Large Influence de la technique de découpage et du modèle\\[2pt]
+          d'embedding sur la pertinence des passages récupérés}
+\end{center}
+\vspace{0.2cm}
+{\color{bleu}\rule{\linewidth}{0.8pt}}
+
+\vspace{0.8cm}
+\begin{center}
+  {\itshape\large Cas d'étude : la santé numérique}\\[2pt]
+  {\itshape (corpus de 17 articles de Wikipédia en français, décembre 2026)}
+\end{center}
+
+\vfill
+\begin{minipage}[t]{0.5\linewidth}
+  {\bfseries Réalisé par :}\\[0.4cm]
+  Fatima-Ezzahra \textsc{Aboutaleb}\\[2pt]
+  Ikram \textsc{Guenna}
+\end{minipage}%
+\begin{minipage}[t]{0.5\linewidth}\raggedleft
+  {\bfseries Encadré par :}\\[0.4cm]
+  Pr. Mustapha \textsc{Aatila}
+\end{minipage}
+
+\vspace{1.5cm}
+{\color{bleu}\rule{\linewidth}{0.8pt}}\\[2pt]
+{\small\bfseries Master ISI -- M2 \hfill Année universitaire 2026--2027}
+\end{titlepage}
+
+% ------------------------------------------------------------- sommaire
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction}
+
+Dans un système RAG (\emph{Retrieval-Augmented Generation}), un modèle de langage répond à une question
+en s'appuyant sur des passages extraits d'un corpus documentaire. Avant d'être vectorisés, les documents
+sont découpés en passages (\emph{chunks}) ; la stratégie de découpage, la taille des passages et leur
+chevauchement, ainsi que le modèle d'embedding utilisé pour représenter documents et requêtes,
+déterminent quels passages sont retrouvés.
+
+\textbf{Problématique.} \emph{Comment le choix de la technique de chunking et du modèle d'embedding
+influence-t-il la pertinence des passages récupérés dans un système RAG ?}
+
+\textbf{Démarche.} Le projet se concentre sur la phase de \emph{Retrieval} afin d'isoler l'effet du
+chunking et des embeddings, puis ajoute une étape de génération avec un LLM :
+
+\begin{center}
+\small
+Corpus \(\rightarrow\) nettoyage \(\rightarrow\) chunking (4 techniques, 15 configurations)
+\(\rightarrow\) embedding (3 modèles) \(\rightarrow\) index FAISS \(\rightarrow\) recherche Top-\(K\)
+\(\rightarrow\) évaluation \(\rightarrow\) génération (LLM)
+\end{center}
+
+\textbf{Environnement.} Python 3.11 (environnement conda), PyTorch 2.6 avec CUDA, sentence-transformers,
+FAISS 1.16, NLTK, pandas, matplotlib ; GPU NVIDIA RTX 3050 Ti Laptop (4 Go). Les embeddings sont calculés
+en demi-précision (fp16). Le LLM est exécuté localement avec Ollama.
+Le code est organisé en un module par étape :
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Fichier & Rôle \\
+\midrule
+\texttt{src/download\_corpus.py}, \texttt{src/loader.py} & constitution, chargement et nettoyage du corpus (Ex.~1)\\
+\texttt{src/chunking.py} & 4 techniques de découpage, 15 configurations (Ex.~2)\\
+\texttt{src/embeddings.py} & 3 modèles d'embedding, similarité A/B/C (Ex.~3)\\
+\texttt{src/indexing.py} & index FAISS et recherche Top-\(K\) (Ex.~4)\\
+\texttt{src/questions.py}, \texttt{data/questions.json} & 20 questions de référence (Ex.~5)\\
+\texttt{src/evaluation.py} & Precision@K, Recall@K, MRR, temps (Ex.~6)\\
+\texttt{src/analysis.py} & tableaux 9.1 / 9.2 et figures (Ex.~7)\\
+\texttt{src/generation.py} & génération avec un LLM local (Ex.~8)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Dépôt : \url{https://github.com/Fatima-EzzahraAboutaleb/rag-chunking-embeddings}
+
+% =====================================================================
+\section{Exercice 1 : constitution et préparation du corpus}
+
+\subsection{Choix du corpus}
+
+Le domaine retenu est la \textbf{santé numérique}. Le corpus compte 17 articles de Wikipédia en français
+(licence CC BY-SA 4.0), téléchargés au format texte par l'API MediaWiki. La révision exacte de chaque
+article est enregistrée dans \texttt{data/sources.csv}, ce qui fige le corpus pour toutes les expériences.
+Les articles sont liés entre eux (DMP, Mon espace santé, hébergement des données, standards HL7/FHIR\dots),
+ce qui permet de poser des questions qui combinent plusieurs documents.
+
+\begin{table}[H]\centering\small
+\caption{Composition du corpus après nettoyage}
+\begin{tabular}{llrrr}
+\toprule
+ID & Document & Sections & Caractères & Mots \\
+\midrule
+D01 & E-santé & 13 & 9\,306 & 1\,365 \\
+D02 & Télémédecine & 23 & 22\,423 & 3\,289 \\
+D03 & Dossier médical partagé & 11 & 13\,001 & 2\,087 \\
+D04 & Mon espace santé & 11 & 7\,013 & 1\,160 \\
+D05 & Dossier patient informatisé & 5 & 5\,295 & 788 \\
+D06 & Données de santé & 22 & 25\,845 & 3\,955 \\
+D07 & Health Data Hub & 3 & 8\,354 & 1\,330 \\
+D08 & Certification des hébergeurs de données de santé & 5 & 2\,106 & 333 \\
+D09 & Carte Vitale & 34 & 44\,109 & 7\,056 \\
+D10 & Intelligence artificielle dans la santé & 35 & 51\,416 & 7\,660 \\
+D11 & mHealth & 1 & 2\,336 & 343 \\
+D12 & Quantified self & 7 & 7\,614 & 1\,154 \\
+D13 & Robot médical & 7 & 8\,708 & 1\,312 \\
+D14 & Imagerie médicale & 10 & 16\,208 & 2\,358 \\
+D15 & Médecine personnalisée & 11 & 16\,020 & 2\,401 \\
+D16 & Fast Healthcare Interoperability Resources & 6 & 8\,509 & 1\,263 \\
+D17 & Health Level 7 & 5 & 1\,944 & 297 \\
+\midrule
+\multicolumn{2}{l}{\textbf{Total}} & \textbf{209} & \textbf{250\,207} & \textbf{38\,151} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Chargement, nettoyage et métadonnées}
+
+Le module \texttt{loader.py} accepte des fichiers PDF (une entrée par page) et TXT (une entrée par section,
+détectée à partir des titres \texttt{== Titre ==}). Le nettoyage :
+\begin{itemize}
+  \item normalise l'Unicode (NFKC) et supprime les caractères de contrôle ;
+  \item réduit les espaces multiples sans toucher aux sauts de paragraphe, qui sont utiles au chunking ;
+  \item pour les PDF : retire les en-têtes et pieds de page répétés et les numéros de page, recolle les mots
+        coupés en fin de ligne et reconstruit les paragraphes ;
+  \item au téléchargement : retire les sections sans contenu utile (« Notes et références »,
+        « Bibliographie », « Liens externes »\dots).
+\end{itemize}
+
+Chaque entrée conserve ses \textbf{métadonnées} : identifiant du document, nom du fichier, page ou section
+(chemin hiérarchique, par exemple \emph{Différentes techniques > Champs magnétiques}), nombre de caractères
+et de mots. Le script affiche ensuite trois extraits aléatoires et signale les sections très courtes
+pour vérification manuelle.
+
+\begin{figure}[H]\centering
+\capture{loader}{python src\textbackslash loader.py}
+\caption{Sortie de \texttt{loader.py} : résumé du corpus par document}
+\end{figure}
+
+\subsection{Questions}
+
+\textbf{1. Pourquoi conserver les métadonnées ?}
+Elles permettent de \textbf{citer la source} d'une réponse (document, section), donc de la vérifier ;
+de \textbf{filtrer} la recherche (par document, par date) ; et surtout, dans ce projet, d'\textbf{évaluer}
+le retrieval : chaque chunk garde sa position \([\mathit{start}, \mathit{end})\) dans le document, ce qui permet
+de savoir s'il contient un passage de référence, quel que soit le découpage.
+
+\textbf{2. Conséquences d'un mauvais nettoyage ?}
+Du bruit (menus, références, numéros de page, en-têtes répétés) devient des chunks indexés comme les
+autres et peut occuper le Top-\(K\) ; des mots coupés ou des caractères parasites dégradent les embeddings ;
+à l'inverse, un nettoyage trop agressif supprime de l'information (chiffres, listes, sauts de paragraphe
+nécessaires au chunking par paragraphes).
+
+\textbf{3. Pourquoi inspecter les textes avant d'indexer ?}
+Parce que les erreurs d'extraction sont invisibles dans les métriques globales. Nous l'avons constaté :
+une section « Notes \& références » d'une seule ligne (« Cet article est issu de l'article Dossier médical
+partagé ») avait échappé au filtre, qui ne retirait que « Notes et références ». Elle s'est classée
+\textbf{première} pour la question sur le DMP avec MiniLM. La section a été retirée, le filtre corrigé, et
+tout le pipeline relancé.
+
+% =====================================================================
+\section{Exercice 2 : comparaison des techniques de chunking}
+
+\subsection{Implémentation}
+
+Les quatre techniques s'appliquent au même texte (chaque document reconstitué à partir de ses sections).
+Chaque chunk conserve \texttt{doc\_id}, source, sections couvertes et sa position \([\mathit{start}, \mathit{end})\).
+
+\begin{itemize}
+  \item \textbf{Caractères, mots, phrases} : fenêtre glissante de pas \(\text{taille} - \text{overlap}\).
+  \item \textbf{Phrases} : tokenizer Punkt de NLTK (français), complété d'abréviations (\emph{Dr.}, \emph{p. ex.},
+        \emph{art.}, \emph{cf.}, \emph{et al.}\dots). Les phrases sont détectées à l'intérieur de chaque paragraphe
+        pour qu'un élément de liste sans point final ne fusionne pas avec le suivant.
+  \item \textbf{Paragraphes} : regroupement glouton de paragraphes consécutifs \emph{d'une même section} jusqu'à
+        \texttt{max\_chars} (P1 = 500, P2 = 1\,000, P3 = 1\,500). \textbf{Règle de subdivision} : un paragraphe
+        plus long que la limite est redécoupé en phrases regroupées jusqu'à la limite ; une phrase encore
+        trop longue est coupée par groupes de mots.
+\end{itemize}
+
+\subsection{Résultats}
+
+Corpus : 250\,591 caractères, 717 paragraphes (dont 25 de plus de 1\,000 caractères), 1\,427 phrases.
+
+\begin{table}[H]\centering\small
+\caption{Nombre et taille des chunks, et indicateurs de cohérence (\%)}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrcccrrr}
+\toprule
+Config & Paramètres & Nb & Car. moy & Car. min--max & Mots moy & Mot coupé & Fin phrase & Multi-sect. \\
+\midrule
+C1 & 200 car., ov. 0 & 1262 & 198 & 21--200 & 31 & 87,2 & 2,8 & 14,7 \\
+C2 & 500 car., ov. 0 & 510 & 491 & 19--500 & 76 & 84,7 & 4,1 & 32,9 \\
+C3 & 500 car., ov. 100 & 632 & 494 & 103--500 & 76 & 83,4 & 4,0 & 33,5 \\
+C4 & 1000 car., ov. 200 & 319 & 975 & 221--1000 & 149 & 85,6 & 5,6 & 57,7 \\
+\midrule
+W1 & 50 mots, ov. 0 & 773 & 323 & 11--411 & 49 & 0 & 6,1 & 23,7 \\
+W2 & 100 mots, ov. 0 & 389 & 643 & 11--789 & 98 & 0 & 8,5 & 41,4 \\
+W3 & 100 mots, ov. 20 & 481 & 647 & 149--779 & 99 & 0 & 7,7 & 42,4 \\
+W4 & 200 mots, ov. 40 & 240 & 1286 & 301--1515 & 196 & 0 & 12,5 & 66,2 \\
+\midrule
+S1 & 3 phrases, ov. 0 & 483 & 517 & 36--1637 & 79 & 0 & 97,9 & 24,2 \\
+S2 & 5 phrases, ov. 0 & 292 & 857 & 69--2311 & 131 & 0 & 97,6 & 46,2 \\
+S3 & 5 phrases, ov. 1 & 358 & 867 & 69--2276 & 132 & 0 & 98,6 & 46,4 \\
+S4 & 8 phrases, ov. 2 & 238 & 1380 & 260--3258 & 210 & 0 & 97,1 & 66,8 \\
+\midrule
+P1 & \(\leq\) 500 car. & 721 & 346 & 13--500 & 53 & 0 & 95,3 & 0 \\
+P2 & \(\leq\) 1000 car. & 396 & 631 & 71--997 & 96 & 0 & 98,5 & 0 \\
+P3 & \(\leq\) 1500 car. & 298 & 839 & 84--1499 & 128 & 0 & 98,7 & 0 \\
+\bottomrule
+\end{tabular}}\\[3pt]
+\footnotesize \emph{Mot coupé} : chunks qui commencent ou finissent au milieu d'un mot.
+\emph{Fin phrase} : chunks terminés par une ponctuation forte. \emph{Multi-sect.} : chunks à cheval sur plusieurs sections.
+\end{table}
+
+\begin{figure}[H]\centering
+\capture{chunking_tableau1}{python src\textbackslash chunking.py}\\[4pt]
+\capture[0.8\linewidth]{chunking_tableau2}{python src\textbackslash chunking.py}
+\caption{Sortie de \texttt{chunking.py} : statistiques des 15 configurations}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\linewidth]{figures/chunking_stats.png}
+\caption{Nombre de chunks et distribution des tailles par configuration}
+\end{figure}
+
+\subsection{Exemples de chunks}
+
+Pour chaque configuration, le script affiche le chunk le plus court, le chunk médian et le plus long :
+
+\begin{figure}[H]\centering
+\capture{chunking_exemples_c3_w3}{python src\textbackslash chunking.py}\\[4pt]
+\capture{chunking_exemples_s3_p2}{python src\textbackslash chunking.py}
+\caption{Chunks représentatifs (C3, W3, S3, P2)}
+\end{figure}
+
+Ces exemples illustrent les défauts de chaque technique : C3 commence au milieu d'un mot
+(« \emph{rité et la disponibilité\dots} », « \emph{nté (Health Data\dots} ») ; W3 commence au milieu d'une
+phrase ; le plus long chunk S3 atteint 2\,276 caractères ; le plus court chunk P2
+(« \emph{Les cartes vitale 1 ter et 2 contiennent des volets E128, E112 et E111.} ») est isolé de son contexte.
+
+\subsection{Avantages et limites}
+
+\begin{table}[H]\centering\small
+\caption{Avantages et limites des quatre techniques}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+Technique & Avantages & Limites \\
+\midrule
+Caractères & Simple, rapide ; taille parfaitement contrôlée (utile face à la limite de tokens du modèle) &
+  Coupe un mot dans environ 85\,\% des chunks ; ignore phrases et sections \\
+Mots & Ne coupe jamais un mot ; taille proche de la notion de token &
+  Coupe toujours les phrases (6 à 12\,\% des chunks finissent par une fin de phrase) ; mélange les sections \\
+Phrases & Unités de sens complètes (plus de 97\,\% finissent par une fin de phrase) &
+  Taille très variable (69 à 3\,258 caractères) ; dépend du tokenizer (abréviations, listes) ; pronoms sans antécédent \\
+Paragraphes & Respecte la structure de l'auteur (0\,\% multi-sections) ; chunks homogènes &
+  Règle nécessaire pour les paragraphes longs ; petits chunks pour les sections courtes ; dépend de la qualité de l'extraction \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Questions d'analyse}
+
+\textbf{1. Chunks trop petits ou trop grands ?}
+\emph{Trop petits} (C1, W1, P1) : le chunk manque de contexte, le nombre de vecteurs augmente (1\,262 pour C1)
+et une réponse répartie sur plusieurs chunks est mal retrouvée avec \(K = 5\).
+\emph{Trop grands} (C4, W4, S4) : le chunk mélange plusieurs thèmes (67\,\% multi-sections pour S4), son
+embedding devient une « moyenne » moins discriminante, et le LLM reçoit plus de bruit. De plus, les modèles
+\textbf{tronquent} les entrées longues : MiniLM s'arrête à 256 tokens, soit environ 850 caractères sur notre
+corpus (3,3 caractères par token mesurés). Il tronque 95\,\% des chunks C4, 98\,\% des W4, 90\,\% des S4,
+43\,\% des S3 et 24,5\,\% des P2 : la fin de ces chunks est absente du vecteur.
+
+\textbf{2. Intérêt du chevauchement ?}
+Une information coupée à la frontière entre deux chunks reste entière dans l'un des deux, car la fin d'un
+chunk est répétée au début du suivant. Il supprime aussi les chunks résiduels minuscules (minimum 19 caractères
+pour C2 contre 103 pour C3).
+
+\textbf{3. Le chevauchement améliore-t-il systématiquement les résultats ?}
+Non. Il augmente le nombre de chunks d'environ 24\,\% (temps d'encodage, taille de l'index) et peut remplir
+le Top-5 de passages quasi identiques. L'évaluation le confirme (section~\ref{sec:resultats}) :
+C2 \(\rightarrow\) C3 gagne +0,10 de Recall@5 avec BGE-M3 mais seulement +0,01 avec E5 ;
+W2 \(\rightarrow\) W3 perd 0,02 avec MiniLM ; S2 \(\rightarrow\) S3 perd 0,02 avec E5.
+
+\textbf{4. Le découpage par mots est-il plus cohérent que par caractères ?}
+Oui au niveau lexical : 0\,\% de mots coupés contre environ 85\,\%. Mais les deux coupent les phrases :
+la cohérence sémantique reste limitée.
+
+\textbf{5. Le découpage par phrases préserve-t-il toujours une information cohérente ?}
+Non : erreurs du tokenizer sur les abréviations ; listes qui produisent des « phrases » sans verbe ;
+pronoms dont l'antécédent est dans un autre chunk ; regroupements à cheval sur deux sections (46\,\% en S3) ;
+taille imprévisible, donc troncature par le modèle.
+
+\textbf{6. Difficultés du découpage par paragraphes ?}
+Paragraphes trop longs (25 dépassent 1\,000 caractères, jusqu'à 1\,578), d'où la règle de subdivision ;
+paragraphes très courts (titres, phrases isolées) ; listes dont chaque élément est un paragraphe et qui
+peuvent être séparées de leur phrase d'introduction ; tableaux dont la structure est perdue ; dépendance
+à l'extraction (pour un PDF, les paragraphes doivent être reconstruits par heuristique).
+
+\textbf{Configurations retenues pour la matrice E01--E12} : une configuration intermédiaire par technique,
+avec chevauchement quand la technique le permet : \textbf{C3} (500/100), \textbf{W3} (100/20),
+\textbf{S3} (5/1) et \textbf{P2} (\(\leq\) 1\,000 caractères). Les 15 configurations sont tout de même
+évaluées avec les 3 modèles (grille complète en section~\ref{sec:grille}).
+
+% =====================================================================
+\section{Exercice 3 : comparaison des modèles d'embedding}
+
+\subsection{Configuration des modèles}
+
+\begin{table}[H]\centering\small
+\caption{Modèles d'embedding testés}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrll}
+\toprule
+Modèle & Identifiant & Dim. & Long. max & Préfixe passage & Préfixe requête \\
+\midrule
+MiniLM & \texttt{sentence-transformers/all-MiniLM-L6-v2} & 384 & 256 & -- & -- \\
+Multilingual-E5 & \texttt{intfloat/multilingual-e5-base} & 768 & 512 & \texttt{passage: } & \texttt{query: } \\
+BGE-M3 & \texttt{BAAI/bge-m3} & 1024 & 8192 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Compatibilité documents / requêtes.} Une même fonction \texttt{encode()} sert à l'indexation et à la
+recherche ; seul un paramètre \texttt{kind} (\texttt{passage} ou \texttt{query}) change et choisit
+automatiquement le préfixe E5. Tous les vecteurs sont normalisés (norme L2 = 1), si bien que le produit
+scalaire de \texttt{IndexFlatIP} est exactement la similarité cosinus. Le script vérifie la dimension et
+la normalisation pour chaque modèle et chaque configuration.
+
+\subsection{Encodage des chunks}
+
+Les 15 configurations représentent 7\,392 chunks par modèle (GPU, fp16, batch de 32).
+
+\begin{table}[H]\centering\small
+\caption{Coût de l'encodage (15 configurations) et configurations retenues}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr|rrrr}
+\toprule
+& \multicolumn{4}{c|}{Total des 15 configurations} & \multicolumn{4}{c}{Temps d'encodage par configuration retenue} \\
+Modèle & Dim. & Temps & ms/chunk & Taille & C3 & W3 & S3 & P2 \\
+\midrule
+MiniLM & 384 & 5,4 s & 0,79 & 11,4 Mo & 0,44 s & 0,40 s & 0,33 s & 0,32 s \\
+Multilingual-E5 & 768 & 17,3 s & 2,87 & 22,7 Mo & 1,30 s & 1,27 s & 1,30 s & 1,03 s \\
+BGE-M3 & 1024 & 51,5 s & 8,67 & 30,3 Mo & 3,75 s & 3,72 s & 3,94 s & 3,13 s \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Taille} = nombre de chunks \(\times\) dimension \(\times\) 4 octets : un vecteur pèse 1,5 Ko avec MiniLM,
+3 Ko avec E5 et 4 Ko avec BGE-M3. \textbf{Temps} : BGE-M3 est environ 11 fois plus lent que MiniLM par chunk
+et E5 environ 3,6 fois, ce qui suit la taille des modèles (22 M, 278 M et 568 M de paramètres).
+BGE-M3 lit en outre les chunks en entier, alors que MiniLM s'arrête à 256 tokens.
+
+\begin{figure}[H]\centering
+\capture[0.8\linewidth]{embeddings_encodage}{python src\textbackslash embeddings.py}\\[4pt]
+\capture[0.85\linewidth]{embeddings}{python src\textbackslash embeddings.py}
+\caption{Sortie de \texttt{embeddings.py} : encodage des 15 configurations, puis résumé par modèle (dimension, temps d'encodage, taille)}
+\end{figure}
+
+\subsection{Expérience de similarité sémantique}
+
+\begin{itemize}
+  \item A : « Le machine learning permet aux machines d'apprendre à partir des données. »
+  \item B : « L'apprentissage automatique utilise des données pour apprendre des modèles. »
+  \item C : « La température du four doit être réglée à 180 degrés. »
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Similarités cosinus (écart = cos(A,B) \(-\) max(cos(A,C), cos(B,C)))}
+\begin{tabular}{lrrrr}
+\toprule
+Modèle & cos(A,B) & cos(A,C) & cos(B,C) & Écart \\
+\midrule
+MiniLM & 0,579 & 0,266 & 0,214 & 0,313 \\
+Multilingual-E5 (\texttt{query:}) & \textbf{0,947} & 0,803 & 0,803 & 0,145 \\
+Multilingual-E5 (sans préfixe) & 0,932 & 0,784 & 0,779 & 0,148 \\
+BGE-M3 & 0,816 & 0,422 & 0,361 & \textbf{0,394} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{figures/similarite_ABC.png}
+\caption{Similarités cosinus entre les phrases A, B et C pour chaque modèle}
+\end{figure}
+
+\begin{figure}[H]\centering
+\capture{embeddings_similarite}{python src\textbackslash embeddings.py}
+\caption{Sortie de \texttt{embeddings.py} : chargement des modèles et expérience A/B/C}
+\end{figure}
+
+\textbf{Interprétation.}
+\begin{enumerate}
+  \item Les trois modèles classent correctement : cos(A,B) est toujours le plus élevé.
+  \item \textbf{MiniLM} ne donne que 0,58 à deux paraphrases : entraîné surtout sur de l'anglais, il rapproche
+        mal « machine learning » et « apprentissage automatique ». C'est un handicap prévisible sur un corpus français.
+  \item \textbf{Multilingual-E5} donne le score A--B le plus élevé (0,95), mais aussi 0,80 à deux phrases sans
+        rapport : ses scores occupent une plage étroite (environ 0,7 à 1). Seul l'ordre des scores a un sens,
+        pas leur valeur absolue ; on ne peut pas fixer de seuil commun aux trois modèles.
+  \item \textbf{BGE-M3} sépare le mieux ce qui est lié de ce qui ne l'est pas (écart 0,39).
+  \item Le préfixe E5 change peu les scores sur ce test symétrique ; son rôle compte surtout en recherche
+        asymétrique (question courte contre passage long). Il est appliqué de façon cohérente
+        (\texttt{passage:} à l'indexation, \texttt{query:} à la recherche).
+\end{enumerate}
+Trois phrases ne suffisent pas à conclure : la vraie comparaison est l'évaluation du retrieval sur 20 questions.
+
+% =====================================================================
+\section{Exercice 4 : indexation vectorielle avec FAISS}
+
+\subsection{Création des index}
+
+Un index \texttt{faiss.IndexFlatIP} (recherche exacte par produit scalaire) est créé pour chacune des
+12 configurations, à partir des embeddings normalisés. Le \(i\)-ème vecteur de l'index correspond au
+\(i\)-ème chunk de la configuration : une classe \texttt{VectorStore} associe l'index à la liste des chunks
+(texte, source, sections, positions). Le script vérifie que le nombre de vecteurs indexés
+(\texttt{index.ntotal}) est égal au nombre de chunks.
+
+\begin{table}[H]\centering\small
+\caption{Les 12 index (construction en moins de 2 ms ; taille = nb \(\times\) dim \(\times\) 4 octets)}
+\begin{tabular}{llllrrr}
+\toprule
+Exp. & Chunking & Embedding & Dim. & Nb chunks & Nb vecteurs & Taille \\
+\midrule
+E01 & Character (C3) & MiniLM & 384 & 632 & 632 & 0,97 Mo \\
+E02 & Character (C3) & Multilingual-E5 & 768 & 632 & 632 & 1,94 Mo \\
+E03 & Character (C3) & BGE-M3 & 1024 & 632 & 632 & 2,59 Mo \\
+E04 & Word (W3) & MiniLM & 384 & 481 & 481 & 0,74 Mo \\
+E05 & Word (W3) & Multilingual-E5 & 768 & 481 & 481 & 1,48 Mo \\
+E06 & Word (W3) & BGE-M3 & 1024 & 481 & 481 & 1,97 Mo \\
+E07 & Sentence (S3) & MiniLM & 384 & 358 & 358 & 0,55 Mo \\
+E08 & Sentence (S3) & Multilingual-E5 & 768 & 358 & 358 & 1,10 Mo \\
+E09 & Sentence (S3) & BGE-M3 & 1024 & 358 & 358 & 1,47 Mo \\
+E10 & Paragraph (P2) & MiniLM & 384 & 396 & 396 & 0,61 Mo \\
+E11 & Paragraph (P2) & Multilingual-E5 & 768 & 396 & 396 & 1,22 Mo \\
+E12 & Paragraph (P2) & BGE-M3 & 1024 & 396 & 396 & 1,62 Mo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\capture{index_creation}{python src\textbackslash indexing.py}
+\caption{Création des 12 index et vérification \texttt{nb vecteurs == nb chunks}}
+\end{figure}
+
+\subsection{Recherche Top-K}
+
+La question est encodée avec le \textbf{même modèle} que l'index (préfixe \texttt{query:} pour E5), puis
+\texttt{index.search(q, 5)} renvoie les positions et les scores ; le script affiche le rang, le score,
+la source, la section et le texte de chaque résultat.
+
+\begin{figure}[H]\centering
+\capture{index_recherche}{python src\textbackslash indexing.py}
+\caption{Recherche Top-5 : « Qu'est-ce que le dossier médical partagé ? »}
+\end{figure}
+
+Observations sur les questions de démonstration :
+\begin{itemize}
+  \item \emph{« Qu'est-ce que le dossier médical partagé ? »} : les 12 configurations placent le bon document
+        en tête. E5 et BGE-M3 trouvent la section \emph{Introduction} (la définition) ; MiniLM trouve
+        \emph{Controverses} ou \emph{Historique}, un passage moins adapté.
+  \item \emph{« Quelle entreprise devait héberger les données du Health Data Hub ? »} : MiniLM place en tête un
+        chunk hors sujet de l'article \emph{IA dans la santé} ; E5 et BGE-M3 trouvent les bonnes sections.
+  \item Le temps de réponse est dominé par l'\textbf{encodage de la question} (10 à 45 ms) ; la recherche
+        FAISS prend moins de 1 ms.
+\end{itemize}
+
+\subsection{Questions}
+
+\textbf{1. Rôle de FAISS ?} Stocker les vecteurs des chunks et renvoyer rapidement, pour le vecteur d'une
+question, les \(K\) vecteurs les plus similaires. \texttt{IndexFlatIP} fait une recherche exacte ; sur des
+millions de vecteurs, FAISS propose des index approximatifs (IVF, HNSW, PQ), plus rapides et compacts.
+
+\textbf{2. Pourquoi FAISS ne produit-il pas les embeddings ?} FAISS ne manipule que des tableaux de nombres et
+ne « comprend » pas le texte ; produire les vecteurs est le rôle d'un modèle de langage. Cette séparation
+permet de changer de modèle sans changer de moteur de recherche, comme dans ce TP. Seule contrainte : le
+même modèle doit encoder les chunks et les questions.
+
+\textbf{3. Que représente le score ? Est-ce une probabilité ?} C'est le produit scalaire de vecteurs normalisés,
+donc le \textbf{cosinus} de leur angle, entre \(-1\) et 1. Ce n'est \textbf{pas une probabilité} : les scores
+ne somment pas à 1, leur échelle dépend du modèle (E5 donne environ 0,9 là où BGE-M3 donne 0,65), et un
+score élevé ne garantit pas la pertinence (MiniLM donne 0,77 à un chunk hors sujet). C'est une mesure
+relative, qui sert à classer.
+
+\textbf{4. Pourquoi conserver les chunks et leurs métadonnées ?} L'index ne contient que des vecteurs : on ne
+peut pas retrouver le texte à partir d'un vecteur. Il faut le \textbf{texte} pour le donner au LLM, la
+\textbf{source} pour citer et vérifier, et la \textbf{position} dans le document pour évaluer le retrieval.
+
+% =====================================================================
+\section{Exercice 5 : protocole expérimental}
+
+\subsection{Matrice des expériences et règles de contrôle}
+
+La matrice croise les 4 configurations retenues (C3, W3, S3, P2) avec les 3 modèles : E01--E03 (C3),
+E04--E06 (W3), E07--E09 (S3), E10--E12 (P2), dans l'ordre MiniLM, E5, BGE-M3.
+
+\begin{table}[H]\centering\small
+\caption{Règles de contrôle expérimental}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+Règle & Mise en œuvre \\
+\midrule
+Même corpus & 17 fichiers figés (révisions listées dans \texttt{sources.csv}), même nettoyage \\
+Mêmes questions & \texttt{data/questions.json}, identique pour toutes les configurations \\
+Même \(K\) & \(K = 5\) pour le retrieval (\(K = 3\) pour la génération) \\
+Mêmes paramètres de recherche & \texttt{IndexFlatIP} sur vecteurs normalisés ; même batch et même précision (fp16) \\
+Chunkings à embedding fixé & Tableau 9.1 (MiniLM), complété avec E5 et BGE-M3 \\
+Embeddings à chunking fixé & Tableau 9.2 (meilleure technique : paragraphes P2) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Jeu de 20 questions de référence}
+
+\begin{table}[H]\centering\small
+\caption{Questions de référence (D10 et D15 ne sont la référence d'aucune question : ils servent de distracteurs)}
+\begin{tabularx}{\linewidth}{llYl}
+\toprule
+ID & Cat. & Question & Docs \\
+\midrule
+Q01 & Déf. & Qu'est-ce que la télémédecine ? & D02 \\
+Q02 & Déf. & Que désigne le terme mHealth ? & D11 \\
+Q03 & Déf. & Qu'est-ce que le quantified self ? & D12 \\
+Q04 & Déf. & Qu'est-ce que FHIR ? & D16 \\
+Q05 & Déf. & Qu'est-ce qu'un robot médical ? & D13 \\
+Q06 & Méc. & Comment fonctionne l'imagerie par résonance magnétique ? & D14 \\
+Q07 & Méc. & Comment se déroule la procédure de certification d'un hébergeur de données de santé ? & D08 \\
+Q08 & Méc. & Comment l'accès du patient à son dossier médical partagé est-il sécurisé ? & D03 \\
+Q09 & Méc. & Comment un compte Mon espace santé est-il créé et comment peut-on s'y opposer ? & D04 \\
+Q10 & Méc. & En quoi consiste la télésurveillance médicale ? & D02 \\
+Q11 & Info. & Quelle société héberge les données de Mon espace santé ? & D04 \\
+Q12 & Info. & Quand et par qui le mouvement quantified self a-t-il été lancé ? & D12 \\
+Q13 & Info. & Pour combien de temps le certificat HDS est-il délivré ? & D08 \\
+Q14 & Info. & Quel a été le premier robot chirurgical et quand a-t-il été utilisé pour la première fois ? & D13 \\
+Q15 & Info. & Quelle entreprise a été sélectionnée en 2026 pour héberger la Plateforme des données de santé à la place de Microsoft Azure ? & D07 \\
+Q16 & Multi & Quel est le lien entre le dossier médical partagé et Mon espace santé ? & D03, D04, D05 \\
+Q17 & Multi & Quel est le lien entre HL7 et FHIR ? & D16, D17 \\
+Q18 & Multi & Pourquoi l'hébergement des données de santé françaises par Microsoft pose-t-il un problème de souveraineté ? & D06, D07 \\
+Q19 & Multi & Quelles cartes à puce sécurisent l'accès au DMP, et à quoi sert la carte Vitale ? & D03, D09 \\
+Q20 & Multi & Quelles sont les composantes de l'e-santé et comment la télémédecine et la santé mobile s'y rattachent-elles ? & D01, D02, D11 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les questions sont formulées \textbf{différemment du texte source} (sigles contre formes longues,
+paraphrases), pour exiger une recherche sémantique. Les questions « information précise » portent sur un
+détail (un nom, une date, une durée) noyé dans un paragraphe sur un autre sujet.
+
+\subsection{Annotations de référence indépendantes du découpage}
+
+Pour chaque question, on identifie à l'avance les phrases qui contiennent l'information nécessaire.
+\textbf{Une référence = une information nécessaire} (Q17 en a deux : « HL7 est une organisation de
+standards » et « FHIR est développé par HL7 ») ; si une information figure à deux endroits équivalents,
+la référence liste les deux \textbf{variantes}, et en retrouver une suffit. Au total : 29 références et
+35 passages.
+
+\begin{lstlisting}[language=Python,caption={Extrait de \texttt{data/questions.json}}]
+{"id": "Q17", "categorie": "multi_documents",
+ "question": "Quel est le lien entre HL7 et FHIR ?",
+ "references": [
+   {"source": "17_health_level_7.txt",
+    "evidence": ["Health Level 7 (HL7) est une organisation qui définit ..."]},
+   {"source": "16_fast_healthcare_interoperability_resources.txt",
+    "evidence": ["Le standard a été développé par Health Level Seven International (HL7), ...",
+                 "FHIR a été construit sur les modèles précédents ..."]}]}
+\end{lstlisting}
+
+Le script \texttt{questions.py} retrouve chaque phrase dans le texte du document et la convertit en zone
+\([\mathit{start}, \mathit{end})\) en caractères, en vérifiant qu'elle apparaît \textbf{exactement une fois}.
+Ces zones ne dépendent d'aucun chunking, ce qui répond au point de vigilance de l'exercice~6.
+
+\begin{figure}[H]\centering
+\capture{questions}{python src\textbackslash questions.py}
+\caption{Validation des 20 questions et de leurs références}
+\end{figure}
+
+% =====================================================================
+\section{Exercice 6 : évaluation de la qualité du retrieval}
+
+\subsection{Règle de pertinence et métriques}
+
+Un chunk récupéré est \textbf{pertinent pour une référence} s'il couvre au moins 50\,\% des caractères de
+l'une de ses zones. Les identifiants pertinents sont donc recalculés pour chaque configuration. Avec \(K = 5\) :
+\[
+\text{Precision@}K = \frac{\#\{\text{chunks pertinents dans le Top-}K\}}{K}, \qquad
+\text{Recall@}K = \frac{\#\{\text{références couvertes par le Top-}K\}}{\#\{\text{références}\}},
+\]
+\[
+\text{MRR} = \frac{1}{N}\sum_{i=1}^{N}\frac{1}{r_i}\quad(\text{terme nul si aucun chunk pertinent dans le Top-}K).
+\]
+
+\begin{lstlisting}[language=Python,caption={Fonction d'évaluation (\texttt{src/evaluation.py})}]
+def evaluate_retrieval(retrieved_ids, relevant_ids, k=5):
+    """retrieved_ids : identifiants des passages récupérés, dans l'ordre du classement
+       relevant_ids  : {référence -> identifiants des passages qui la contiennent}"""
+    top = retrieved_ids[:k]
+    all_relevant = set().union(*relevant_ids.values())
+    hits = [cid in all_relevant for cid in top]
+    found_refs = [ref for ref, ids in relevant_ids.items() if ids & set(top)]
+    first = next((rank for rank, h in enumerate(hits, start=1) if h), None)
+    return {"precision": sum(hits) / k,
+            "recall": len(found_refs) / len(relevant_ids),
+            "rr": 1.0 / first if first else 0.0}
+
+def mean_reciprocal_rank(rrs):
+    """MRR = (1/N) * somme des 1/r_i sur les N questions"""
+    return float(np.mean(rrs))
+\end{lstlisting}
+
+La fonction a été vérifiée sur un cas calculé à la main (P = 0,4, R = 0,5, RR = 0,5). Pour les 45 configurations
+(15 chunkings \(\times\) 3 modèles), chaque référence est couverte à au moins 50\,\% par au moins un chunk : le
+Recall maximal atteignable vaut 1 partout. Le temps par question est la médiane de 5 mesures, après 3 requêtes
+d'échauffement.
+
+\textbf{Révision des annotations.} Après la première exécution, deux réponses attendues contenaient une
+information absente des références : le « délai de trois mois » pour Q07 et « justifier les droits » pour Q19.
+Elles ont été ajoutées, à l'identique pour toutes les configurations ; aucune moyenne n'a changé.
+
+\subsection{Résultats de la matrice principale}
+
+\begin{table}[H]\centering\small
+\caption{Matrice E01--E12 (\(K = 5\), 20 questions). Hit@5 : part des questions avec au moins un chunk pertinent.}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllrrrrrr}
+\toprule
+Exp. & Chunking & Embedding & P@5 & R@5 & MRR & Hit@5 & Encodage corpus & Temps/question \\
+\midrule
+E01 & Character (C3) & MiniLM & 0,18 & 0,600 & 0,543 & 0,70 & 0,44 s & 10,9 ms \\
+E02 & Character (C3) & Multilingual-E5 & 0,27 & 0,817 & 0,842 & 0,90 & 1,30 s & 18,2 ms \\
+E03 & Character (C3) & BGE-M3 & 0,30 & 0,858 & 0,817 & 0,90 & 3,75 s & 31,3 ms \\
+E04 & Word (W3) & MiniLM & 0,18 & 0,642 & 0,546 & 0,75 & 0,40 s & 10,6 ms \\
+E05 & Word (W3) & Multilingual-E5 & 0,29 & 0,883 & 0,838 & 0,95 & 1,27 s & 18,4 ms \\
+E06 & Word (W3) & BGE-M3 & 0,27 & 0,808 & 0,767 & 0,85 & 3,72 s & 31,5 ms \\
+E07 & Sentence (S3) & MiniLM & 0,21 & 0,667 & 0,614 & 0,75 & 0,33 s & 10,6 ms \\
+E08 & Sentence (S3) & Multilingual-E5 & 0,30 & 0,858 & 0,842 & 0,90 & 1,30 s & 17,9 ms \\
+E09 & Sentence (S3) & BGE-M3 & 0,28 & 0,817 & 0,746 & 0,90 & 3,94 s & 31,0 ms \\
+E10 & Paragraph (P2) & MiniLM & 0,17 & 0,633 & 0,487 & 0,75 & 0,32 s & 11,0 ms \\
+\textbf{E11} & \textbf{Paragraph (P2)} & \textbf{Multilingual-E5} & \textbf{0,30} & \textbf{0,975} & \textbf{0,910} & \textbf{1,00} & 1,03 s & 18,0 ms \\
+E12 & Paragraph (P2) & BGE-M3 & 0,27 & 0,892 & 0,885 & 0,95 & 3,13 s & 31,4 ms \\
+\bottomrule
+\end{tabular}}\\[3pt]
+\footnotesize La construction de chaque index prend moins de 1 ms. Le nombre de chunks est donné au tableau des index.
+\end{table}
+
+\begin{figure}[H]\centering
+\capture{eval_matrice}{python src\textbackslash evaluation.py}
+\caption{Sortie de \texttt{evaluation.py} : matrice principale}
+\end{figure}
+
+\textbf{Precision@5} reste entre 0,17 et 0,30 : la plupart des questions n'ont qu'une référence, contenue
+dans 1 ou 2 chunks ; la Precision@5 est donc plafonnée par construction, de la même façon pour toutes les
+configurations. Recall@5 et MRR sont les indicateurs les plus parlants.
+
+\subsection{Grille complète : 15 configurations \texorpdfstring{\(\times\)}{x} 3 modèles}\label{sec:grille}
+
+\begin{table}[H]\centering\small
+\caption{Recall@5 et MRR des 45 combinaisons}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Recall@5} & \multicolumn{3}{c}{MRR} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Config & MiniLM & E5 & BGE-M3 & MiniLM & E5 & BGE-M3 \\
+\midrule
+C1 (200, 0) & 0,600 & 0,808 & 0,758 & 0,482 & 0,693 & 0,692 \\
+C2 (500, 0) & 0,525 & 0,808 & 0,758 & 0,562 & 0,727 & 0,713 \\
+C3 (500, 100) & 0,600 & 0,817 & 0,858 & 0,543 & 0,842 & 0,817 \\
+C4 (1000, 200) & 0,742 & 0,942 & 0,892 & 0,685 & 0,904 & 0,925 \\
+W1 (50, 0) & 0,533 & 0,692 & 0,767 & 0,489 & 0,700 & 0,685 \\
+W2 (100, 0) & 0,658 & 0,833 & 0,792 & 0,554 & 0,779 & 0,767 \\
+W3 (100, 20) & 0,642 & 0,883 & 0,808 & 0,546 & 0,838 & 0,767 \\
+W4 (200, 40) & 0,742 & 0,942 & 0,892 & 0,667 & 0,938 & 0,925 \\
+S1 (3, 0) & 0,575 & 0,742 & 0,800 & 0,482 & 0,800 & 0,775 \\
+S2 (5, 0) & 0,675 & 0,875 & 0,808 & 0,477 & 0,796 & 0,792 \\
+S3 (5, 1) & 0,667 & 0,858 & 0,817 & 0,614 & 0,842 & 0,746 \\
+S4 (8, 2) & 0,742 & 0,842 & 0,892 & 0,618 & 0,842 & 0,892 \\
+P1 (500) & 0,583 & 0,908 & 0,892 & 0,466 & 0,860 & 0,860 \\
+P2 (1000) & 0,633 & \textbf{0,975} & 0,892 & 0,487 & \textbf{0,910} & 0,885 \\
+P3 (1500) & 0,608 & 0,908 & 0,892 & 0,567 & 0,877 & 0,793 \\
+\midrule
+Moyenne & 0,635 & 0,856 & 0,834 & 0,549 & 0,823 & 0,802 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\capture[0.75\linewidth]{eval_grille}{python src\textbackslash evaluation.py}\\[4pt]
+\capture[0.75\linewidth]{eval_categories}{python src\textbackslash evaluation.py}
+\caption{Grille 15 \(\times\) 3 et Recall@5 par catégorie de questions}
+\end{figure}
+
+% =====================================================================
+\section{Exercice 7 : analyse et interprétation des résultats}\label{sec:resultats}
+
+\subsection{Tableau 9.1 : techniques de chunking (embedding fixé)}
+
+\begin{table}[H]\centering\small
+\caption{Tableau 9.1 -- techniques de chunking avec MiniLM (et Recall@5 / MRR avec les deux autres modèles)}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr|rr|rr}
+\toprule
+& \multicolumn{4}{c|}{MiniLM (embedding fixé)} & \multicolumn{2}{c|}{Multilingual-E5} & \multicolumn{2}{c}{BGE-M3} \\
+Chunking & P@5 & R@5 & MRR & Nb chunks & R@5 & MRR & R@5 & MRR \\
+\midrule
+Character-based (C3) & 0,18 & 0,600 & 0,543 & 632 & 0,817 & 0,842 & 0,858 & 0,817 \\
+Word-based (W3) & 0,18 & 0,642 & 0,546 & 481 & 0,883 & 0,838 & 0,808 & 0,767 \\
+Sentence-based (S3) & \textbf{0,21} & \textbf{0,667} & \textbf{0,614} & 358 & 0,858 & 0,842 & 0,817 & 0,746 \\
+Paragraph-based (P2) & 0,17 & 0,633 & 0,487 & 396 & \textbf{0,975} & \textbf{0,910} & \textbf{0,892} & \textbf{0,885} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Tableau 9.2 : modèles d'embedding (chunking fixé)}
+
+La technique retenue est celle qui obtient le meilleur Recall@5 moyen sur les 3 modèles :
+paragraphes 0,833, phrases 0,781, mots 0,778, caractères 0,758.
+
+\begin{table}[H]\centering\small
+\caption{Tableau 9.2 -- modèles d'embedding avec Paragraph-based (P2)}
+\begin{tabular}{lrrrrr}
+\toprule
+Embedding & P@5 & R@5 & MRR & Temps moyen / question & Encodage du corpus \\
+\midrule
+MiniLM & 0,17 & 0,633 & 0,487 & 11,0 ms & 0,32 s \\
+Multilingual-E5 & \textbf{0,30} & \textbf{0,975} & \textbf{0,910} & 18,0 ms & 1,03 s \\
+BGE-M3 & 0,27 & 0,892 & 0,885 & 31,4 ms & 3,13 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\capture{analysis}{python src\textbackslash analysis.py}
+\caption{Sortie de \texttt{analysis.py} : tableaux 9.1 et 9.2}
+\end{figure}
+
+\subsection{Visualisations}
+
+Chaque modèle garde la même couleur dans toutes les figures (palette vérifiée pour les daltoniens).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.85\linewidth]{figures/fig1_recall_chunking.png}
+\caption{Recall@5 par technique de chunking (configurations retenues), une barre par modèle}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.7\linewidth]{figures/fig2_recall_embedding.png}
+\caption{Recall@5 par modèle d'embedding, chunking fixé (P2)}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/fig3_qualite_temps.png}
+\caption{Qualité et temps d'exécution pour E01--E12 : (a) temps moyen par question, (b) temps d'encodage
+du corpus (couleur = modèle, forme = technique)}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\linewidth]{figures/fig4_heatmap_recall.png}
+\caption{Recall@5 des 15 configurations \(\times\) 3 modèles}
+\end{figure}
+
+\subsection{Interprétation}
+
+\textbf{1. Le modèle d'embedding est le facteur dominant.}
+À technique égale, passer de MiniLM à un modèle multilingue fait gagner de +0,15 à +0,34 de Recall@5 et de
++0,13 à +0,42 de MRR. Question par question, E11 fait mieux que E10 sur 9 questions et moins bien sur
+aucune. L'effet est constant sur les 15 configurations (figure~4 : la colonne MiniLM est nettement plus
+claire). MiniLM, entraîné surtout sur de l'anglais, rapproche mal les paraphrases françaises
+(cos(A,B) = 0,58) et tronque les chunks longs à 256 tokens.
+
+\textbf{2. Multilingual-E5 et BGE-M3 sont proches.}
+En moyenne sur les 15 configurations : Recall 0,856 contre 0,834, MRR 0,823 contre 0,802. E5 l'emporte sur
+P2, BGE-M3 sur C3, W1, S1 et S4. Entre E11 et E12, l'écart repose sur 3 questions : c'est une tendance, pas
+une preuve. À qualité comparable, E5 est environ 1,7 fois plus rapide par question, 3 fois plus rapide pour
+encoder le corpus, et ses vecteurs sont plus petits.
+
+\textbf{3. Le chunking a un effet réel mais secondaire, qui dépend du modèle.}
+Avec les modèles multilingues, les \textbf{paragraphes} sont les meilleurs : ils respectent les frontières de
+sections (0\,\% de chunks multi-sections). Avec MiniLM, les paragraphes ont le MRR le plus faible (0,487),
+car 24\,\% des chunks P2 sont tronqués ; ce sont alors les \textbf{phrases} qui font le mieux.
+\textbf{Le choix du chunking doit tenir compte de la longueur maximale du modèle.} Entre caractères, mots et
+phrases, deux techniques ne diffèrent jamais de plus de 3 questions sur 20 à modèle fixé : ces écarts ne
+sont pas significatifs.
+
+\textbf{4. Taille et chevauchement.}
+Dans chaque technique, la plus grande taille obtient souvent le meilleur Recall@5 (C4 = W4 = 0,942 avec E5).
+Mais à \(K\) fixé, de plus gros chunks apportent plus de texte dans le Top-5 (5 \(\times\) 1\,000 contre
+5 \(\times\) 500 caractères) : le gain vient en partie de cette quantité de contexte, au prix de plus de bruit
+pour le LLM. Le chevauchement n'améliore pas systématiquement les résultats (section 3, question 3).
+
+\textbf{5. Ce qui reste difficile.}
+Les questions \textbf{multi-documents} sont les plus difficiles (Recall de 0,33 à 0,90) : le Top-5 se remplit
+de chunks du document le plus proche de la question. Pour Q08 et Q12, le bon document est en tête mais pas
+le bon passage : seule une évaluation au niveau du passage permet de le détecter.
+
+\textbf{6. Qualité et temps (figure~3).}
+La recherche FAISS prend moins de 1 ms ; le temps par question dépend uniquement du modèle (environ 11, 18 et
+31 ms). L'encodage du corpus (0,3 à 4 s) est fait une seule fois puis mis en cache. Le \textbf{meilleur
+compromis} est \textbf{E11 (paragraphes + E5)} : la meilleure qualité des 12 configurations pour un temps
+intermédiaire.
+
+% =====================================================================
+\section{Exercice 8 : génération de réponses avec un LLM}
+
+\subsection{Dispositif}
+
+\begin{itemize}
+  \item \textbf{LLM} : \texttt{qwen2.5:3b} (3 milliards de paramètres, quantifié), exécuté localement avec
+        \textbf{Ollama} sur le GPU. Avec 4 Go de mémoire, un modèle de 7 milliards de paramètres ne tient pas
+        entièrement sur la carte ; \texttt{qwen2.5:3b} occupe 2,2 Go et génère environ 40 tokens/s.
+  \item \textbf{Paramètres} : température 0, graine fixe, contexte de 4\,096 tokens : réponses reproductibles.
+  \item \textbf{Retrieval} : Top-3 de la configuration E11 ; les 3 chunks sont numérotés et précédés de leur source.
+  \item \textbf{Témoins}, avec le même LLM et le même prompt : \textbf{rag\_E10} (Top-3 de P2 + MiniLM) et
+        \textbf{sans\_contexte} (le LLM seul). Au total, 20 questions \(\times\) 3 modes = 60 réponses.
+\end{itemize}
+
+\begin{lstlisting}[caption={Prompt système (mode RAG)}]
+Tu es un assistant qui répond à des questions sur la santé numérique.
+Règles :
+1. Réponds UNIQUEMENT à partir des extraits fournis, jamais avec tes connaissances.
+2. Après chaque information, indique l'extrait utilisé entre crochets, par exemple [1] ou [2].
+3. Si les extraits ne contiennent pas la réponse, réponds exactement :
+   « Je ne trouve pas la réponse dans les documents fournis. »
+4. Réponds en français, en 1 à 4 phrases, sans introduction ni conclusion.
+
+Message utilisateur :
+Extraits :
+[1] Source : 13_robot_medical — section : Robots Médicaux
+<texte du chunk>
+[2] ...   [3] ...
+Question : <question>
+Réponse :
+\end{lstlisting}
+
+\begin{figure}[H]\centering
+\capture{generation_question}{python src\textbackslash generation.py -q "Quel a été le premier robot chirurgical ?"}\\[4pt]
+\capture{generation_question2}{python src\textbackslash generation.py -q "Quel a été le premier robot chirurgical ?"}
+\caption{Exemple de réponse générée avec ses sources (mode RAG E11)}
+\end{figure}
+
+\subsection{Méthode d'évaluation}
+
+Chaque réponse a été lue et vérifiée dans le texte des chunks fournis (jugement manuel enregistré dans
+\texttt{data/jugement\_generation.json}). Des mesures automatiques complètent ce jugement.
+
+\begin{table}[H]\centering\small
+\caption{Critères d'évaluation et équivalents RAGAS}
+\begin{tabularx}{\linewidth}{lYl}
+\toprule
+Critère & Définition & RAGAS \\
+\midrule
+Correction & 1 = conforme à la réponse attendue ; 0,5 = partielle ; 0 = fausse, hors sujet ou refus & Answer correctness \\
+Fidélité & 1 = toutes les affirmations s'appuient sur les chunks fournis & Faithfulness \\
+Hallucination & 1 = au moins une information fausse ou inventée & -- \\
+Concision & 1 = réponse directe, sans digression & Answer relevancy \\
+Contexte pertinent & au moins un des 3 chunks contient un passage de référence & Context recall \\
+Citation pertinente & part des chunks cités qui contiennent un passage de référence & Context precision \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Résultats}
+
+\begin{table}[H]\centering\small
+\caption{Synthèse sur les 20 questions}
+\begin{tabular}{lrrr}
+\toprule
+Mesure & RAG E11 (P2 + E5) & RAG E10 (P2 + MiniLM) & Sans contexte \\
+\midrule
+Contexte pertinent (Top-3) & 0,95 & 0,65 & -- \\
+\textbf{Correction} & \textbf{0,90} & 0,65 & 0,30 \\
+Fidélité & 0,85 & 0,85 & -- \\
+\textbf{Hallucinations} & \textbf{2 / 20} & 3 / 20 & 7 / 20 \\
+Concision & 0,95 & 0,95 & 1,00 \\
+Citation présente et valide & 0,55 & 0,55 & -- \\
+Citation pertinente & 1,00 & 0,64 & -- \\
+Similarité E5 à la réponse attendue & 0,918 & 0,896 & 0,889 \\
+Longueur moyenne & 41 mots & 38 mots & 34 mots \\
+Temps moyen de génération & 4,4 s & 3,8 s & 3,3 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Correction par catégorie, et selon que la recherche a trouvé un passage pertinent}
+\begin{tabular}{lrrrr|rr}
+\toprule
+Mode & Déf. & Méc. & Info. & Multi & Contexte pertinent & Non pertinent \\
+\midrule
+RAG E11 & 1,0 & 0,7 & 1,0 & 0,9 & 0,95 (19 q.) & 0,00 (1 q.) \\
+RAG E10 & 0,9 & 0,4 & 0,6 & 0,7 & 0,88 (13 q.) & 0,21 (7 q.) \\
+Sans contexte & 0,8 & 0,2 & 0,0 & 0,2 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]\centering
+\capture{generation_synthese}{python src\textbackslash generation.py --scores-only}
+\caption{Synthèse par mode affichée par \texttt{generation.py}}
+\end{figure}
+
+\subsection{Analyse}
+
+\textbf{Correction : la qualité de la réponse suit celle de la recherche.}
+Le même LLM passe de 0,30 de correction sans contexte à 0,65 avec la recherche MiniLM, puis à 0,90 avec la
+recherche E5 ; entre E10 et E11, seule la recherche change. Avec un passage pertinent dans le Top-3, le LLM
+répond correctement dans 88 à 95\,\% des cas ; sans, la correction tombe à 0 à 21\,\%. \textbf{Le LLM ne
+compense pas une mauvaise recherche.} Le gain est maximal sur les \textbf{informations précises} : sans
+contexte, le modèle n'en réussit aucune (il ignore Atos, invente une durée de 5 ans pour le certificat HDS,
+ne connaît pas le choix de Scaleway en 2026) ; avec E11, il les réussit toutes.
+
+\textbf{Hallucinations : le contexte les réduit sans les supprimer.}
+Sans contexte, 7 réponses sur 20 inventent une information, avec assurance : « le premier robot chirurgical
+a été utilisé en \emph{1985} lors d'une opération de \emph{débridage de la moelle épinière} » (en réalité,
+l'Arthrobot, 1983--1984) ; « le certificat HDS (\emph{Histoire de Santé}) est délivré pour \emph{5 ans} »
+(en réalité, Hébergeur de Données de Santé, 3 ans). Avec E11, les 2 hallucinations restantes viennent d'une
+\textbf{mauvaise lecture du contexte} : pour Q07, aucun chunk ne décrit la procédure et le modèle assemble
+des faits voisins au lieu de refuser ; pour Q09, il comprend que l'usager « envoie un courrier » alors que
+c'est le courrier qui annonce la création du compte. Avec E10, le chunk dit que le Da Vinci fut « l'un des
+plus grands avancements » des années 1990, et le modèle en fait \emph{le premier} robot chirurgical : une
+hallucination ancrée dans le contexte, plausible et difficile à détecter sans vérifier la source.
+
+\textbf{Fidélité et refus.} La fidélité est de 0,85 dans les deux modes RAG, et aucun nombre cité n'est absent
+du contexte. Le point faible est le refus : sur les 8 réponses dont le Top-3 ne contenait pas la réponse,
+le modèle n'a refusé qu'une fois. Un modèle de 3 milliards de paramètres suit mal la règle 3 du prompt.
+
+\textbf{Citations.} Le modèle ne cite une source que dans 55\,\% des réponses malgré la règle 2. Quand il cite,
+c'est juste avec E11 (100\,\% des chunks cités sont pertinents), contre 64\,\% avec E10. En pratique, il vaut
+mieux afficher systématiquement les sources récupérées sous la réponse.
+
+\textbf{Concision.} Les réponses sont courtes (34 à 41 mots) et presque toutes directes. Le contexte allonge un
+peu la génération (4,4 s contre 3,3 s, pour environ 700 tokens de prompt contre 64) ; la recherche (18 ms)
+est négligeable devant la génération.
+
+\textbf{Limite des mesures automatiques.} La similarité E5 à la réponse attendue ne distingue presque pas les
+modes (0,918, 0,896, 0,889) alors que la correction va de 0,90 à 0,30 : une réponse fausse mais sur le bon
+sujet (« 5 ans » au lieu de « 3 ans ») obtient presque le même score. D'où le jugement manuel. Avec plus de
+questions, RAGAS permettrait de l'automatiser, avec un LLM juge plus grand que le modèle évalué.
+
+% =====================================================================
+\section{Conclusion}
+
+\textbf{Réponse à la problématique.}
+\begin{enumerate}
+  \item \textbf{Le modèle d'embedding a l'effet le plus fort.} Sur un corpus français, un modèle multilingue
+        (E5, BGE-M3) améliore le Recall@5 de 0,15 à 0,34 et le MRR de 0,13 à 0,42 par rapport à MiniLM, pour
+        toutes les techniques de chunking.
+  \item \textbf{Le chunking a un effet plus modeste, qui interagit avec le modèle.} Un découpage qui respecte
+        la structure (paragraphes et sections) donne les meilleurs résultats, à condition que le modèle accepte
+        des entrées assez longues ; avec une limite de 256 tokens, des unités plus courtes (phrases) font mieux.
+  \item \textbf{La taille et le chevauchement} ont des effets plus faibles et irréguliers ; ils doivent être
+        fixés selon la longueur maximale du modèle et la quantité de contexte acceptable pour le LLM.
+  \item \textbf{Configuration recommandée} : \textbf{paragraphes (\(\leq\) 1\,000 caractères) +
+        Multilingual-E5} (E11) : Recall@5 = 0,975, MRR = 0,91, 18 ms par question.
+  \item \textbf{La qualité du retrieval conditionne celle de la réponse} : avec le même LLM, la correction passe
+        de 0,30 sans contexte à 0,65 avec MiniLM et 0,90 avec E5, et les hallucinations de 7 à 2 sur 20.
+\end{enumerate}
+
+\textbf{Limites.} 20 questions et 17 documents : seuls les écarts constants (l'effet du modèle, l'apport du
+RAG) sont robustes ; les écarts de 1 à 3 questions entre techniques sont des tendances. Les annotations et le
+jugement des réponses ont été faits par les auteurs du projet. Le LLM est petit (3 milliards de paramètres)
+à cause de la mémoire GPU disponible.
+
+\textbf{Perspectives.} Agrandir le jeu de questions ; tester un re-classement (\emph{reranker}) des passages
+et une recherche hybride (BM25 + vecteurs) pour les questions multi-documents ; évaluer la génération avec
+RAGAS et un LLM plus grand.
+
+\end{document}
